@@ -1,0 +1,290 @@
+import { useEffect, useRef, useState } from 'react';
+import { animate, stagger } from 'animejs';
+import { ArrowDownRight, Github, Terminal } from 'lucide-react';
+import { PROFILE } from '../data/content';
+import MagneticButton from './MagneticButton';
+
+export default function Hero() {
+  const heroRef = useRef(null);
+  const canvasRef = useRef(null);
+  const [istTime, setIstTime] = useState('');
+
+  // Live Kochi, India (IST) digital clock
+  useEffect(() => {
+    const updateClock = () => {
+      const now = new Date();
+      const formatted = new Intl.DateTimeFormat('en-GB', {
+        timeZone: PROFILE.timezone,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false,
+      }).format(now);
+      setIstTime(formatted);
+    };
+    updateClock();
+    const id = setInterval(updateClock, 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  // Anime.js v4 staggered character/word entrance reveal on mount
+  useEffect(() => {
+    const anim = animate('.hero-reveal-char', {
+      translateY: [36, 0],
+      opacity: [0, 1],
+      duration: 750,
+      delay: stagger(28, { start: 120 }),
+      ease: 'outExpo',
+    });
+
+    const subAnim = animate('.hero-reveal-block', {
+      translateY: [22, 0],
+      opacity: [0, 1],
+      duration: 700,
+      delay: stagger(90, { start: 420 }),
+      ease: 'outExpo',
+    });
+
+    return () => {
+      anim?.pause?.();
+      subAnim?.pause?.();
+    };
+  }, []);
+
+  // Interactive dot-matrix canvas behind the hero
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const container = heroRef.current;
+    if (!canvas || !container) return;
+
+    const ctx = canvas.getContext('2d');
+    let animationFrameId;
+    let width = 0;
+    let height = 0;
+    const mouse = { x: -9999, y: -9999, active: false };
+    const spacing = 28;
+    const influenceRadius = 150;
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = container.getBoundingClientRect();
+      width = rect.width;
+      height = rect.height;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    resize();
+    window.addEventListener('resize', resize);
+
+    const handleMouseMove = (e) => {
+      const rect = container.getBoundingClientRect();
+      mouse.x = e.clientX - rect.left;
+      mouse.y = e.clientY - rect.top;
+      mouse.active = true;
+    };
+
+    const handleMouseLeave = () => {
+      mouse.active = false;
+    };
+
+    container.addEventListener('mousemove', handleMouseMove);
+    container.addEventListener('mouseleave', handleMouseLeave);
+
+    const render = () => {
+      ctx.clearRect(0, 0, width, height);
+
+      const cols = Math.ceil(width / spacing) + 1;
+      const rows = Math.ceil(height / spacing) + 1;
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const baseX = c * spacing;
+          const baseY = r * spacing;
+
+          let drawX = baseX;
+          let drawY = baseY;
+          let alpha = 0.09;
+          let radius = 1.1;
+          let isRed = false;
+
+          if (mouse.active) {
+            const dx = mouse.x - baseX;
+            const dy = mouse.y - baseY;
+            const dist = Math.hypot(dx, dy);
+
+            if (dist < influenceRadius) {
+              const force = 1 - dist / influenceRadius;
+              // Subtle attraction/shift toward cursor
+              drawX += dx * force * 0.14;
+              drawY += dy * force * 0.14;
+              alpha = 0.09 + force * 0.55;
+              radius = 1.1 + force * 1.4;
+              if (dist < 42 && (r + c) % 5 === 0) {
+                isRed = true;
+              }
+            }
+          }
+
+          ctx.beginPath();
+          ctx.arc(drawX, drawY, radius, 0, Math.PI * 2);
+          ctx.fillStyle = isRed
+            ? `rgba(215, 25, 33, ${Math.min(alpha + 0.2, 0.95)})`
+            : `rgba(245, 245, 245, ${alpha})`;
+          ctx.fill();
+        }
+      }
+
+      animationFrameId = requestAnimationFrame(render);
+    };
+
+    render();
+
+    return () => {
+      cancelAnimationFrame(animationFrameId);
+      window.removeEventListener('resize', resize);
+      container.removeEventListener('mousemove', handleMouseMove);
+      container.removeEventListener('mouseleave', handleMouseLeave);
+    };
+  }, []);
+
+  const titleLine1 = 'ARJID';
+  const titleLine2 = 'BIJU';
+
+  const scrollToWork = () => {
+    const el = document.querySelector('#work');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  return (
+    <section
+      id="top"
+      ref={heroRef}
+      className="relative flex min-h-screen items-center overflow-hidden border-b border-[#222222] pt-14"
+    >
+      {/* Interactive Dot-Matrix Canvas */}
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full"
+      />
+
+      {/* Vignette edge fade */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_40%,#0a0a0a_100%)]"
+      />
+
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-20 sm:px-8 lg:py-28">
+        {/* Top Telemetry Bar */}
+        <div className="hero-reveal-block mb-10 flex flex-wrap items-center justify-between gap-4 border border-[#222222] bg-[#111111]/90 px-4 py-2.5 opacity-0">
+          <div className="flex items-center gap-3 font-mono text-xs tracking-[0.14em] text-[#F5F5F5]">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#D71921] opacity-80" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#D71921]" />
+            </span>
+            <span>{PROFILE.statusText}</span>
+          </div>
+
+          <div className="flex items-center gap-4 font-mono text-xs tracking-widest text-[#888888]">
+            <span>{PROFILE.location}</span>
+            <span className="text-[#222222]">|</span>
+            <span className="text-[#F5F5F5] tabular-nums">{istTime || '00:00:00'} IST</span>
+          </div>
+        </div>
+
+        {/* Asymmetric Hero Grid */}
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-end">
+          {/* Left: Oversized Display Title */}
+          <div className="lg:col-span-8">
+            <div className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-[#888888]">
+              <Terminal className="h-3.5 w-3.5 text-[#D71921]" />
+              <span>ID // @{PROFILE.handle}</span>
+            </div>
+
+            <h1
+              aria-label={PROFILE.name}
+              className="font-display text-[clamp(3.6rem,11vw,8.75rem)] font-bold leading-[0.88] tracking-[-0.04em] text-[#F5F5F5]"
+            >
+              <span className="block overflow-hidden">
+                {titleLine1.split('').map((char, idx) => (
+                  <span
+                    key={`l1-${idx}`}
+                    className="hero-reveal-char inline-block opacity-0"
+                  >
+                    {char}
+                  </span>
+                ))}
+              </span>
+              <span className="mt-1 block overflow-hidden">
+                {titleLine2.split('').map((char, idx) => (
+                  <span
+                    key={`l2-${idx}`}
+                    className="hero-reveal-char inline-block opacity-0"
+                  >
+                    {char}
+                  </span>
+                ))}
+                <span className="hero-reveal-char inline-block text-[#D71921] opacity-0">.</span>
+              </span>
+            </h1>
+          </div>
+
+          {/* Right: Technical Bio & Magnetic CTAs */}
+          <div className="hero-reveal-block flex flex-col justify-between gap-8 opacity-0 lg:col-span-4">
+            <div className="border-l border-[#222222] pl-5">
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#D71921]">
+                {PROFILE.role}
+              </p>
+              <p className="mt-3 font-sans text-base leading-relaxed text-[#888888]">
+                {PROFILE.headline} Building full-stack tools, interactive telemetry, and cinema-grade edits from Kochi, India.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4">
+              <MagneticButton
+                onClick={scrollToWork}
+                className="group gap-2.5 border border-[#D71921] bg-[#D71921] px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#F5F5F5] hover:bg-transparent hover:text-[#F5F5F5]"
+              >
+                <span>View Work</span>
+                <ArrowDownRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+              </MagneticButton>
+
+              <MagneticButton
+                as="a"
+                href={PROFILE.socials.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="gap-2.5 border border-[#222222] bg-[#111111] px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#F5F5F5] hover:border-[#F5F5F5]"
+              >
+                <Github className="h-4 w-4" />
+                <span>GitHub</span>
+              </MagneticButton>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Spec Strip */}
+        <div className="hero-reveal-block mt-16 grid grid-cols-2 gap-4 border-t border-[#222222] pt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-[#888888] opacity-0 sm:grid-cols-4">
+          <div>
+            <span className="block text-[#555555]">INSTITUTION</span>
+            <span className="mt-1 block text-[#F5F5F5]">MG UNIVERSITY // BCA</span>
+          </div>
+          <div>
+            <span className="block text-[#555555]">DISCIPLINE</span>
+            <span className="mt-1 block text-[#F5F5F5]">CODE + POST-PROD</span>
+          </div>
+          <div>
+            <span className="block text-[#555555]">COORDINATES</span>
+            <span className="mt-1 block text-[#F5F5F5]">9.9312° N, 76.2673° E</span>
+          </div>
+          <div>
+            <span className="block text-[#555555]">INTERFACE</span>
+            <span className="mt-1 block text-[#D71921]">60FPS // KINETIC</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

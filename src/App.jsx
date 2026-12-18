@@ -1,0 +1,63 @@
+import { useEffect } from 'react';
+import Lenis from 'lenis';
+import { motion, useScroll, useSpring } from 'framer-motion';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import Marquee from './components/Marquee';
+import Projects from './components/Projects';
+import Certifications from './components/Certifications';
+import AboutArsenal from './components/AboutArsenal';
+import ContactFooter from './components/ContactFooter';
+
+export default function App() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
+  useEffect(() => {
+    const lenis = new Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+
+    let rafId;
+    const raf = (time) => {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    };
+
+    rafId = requestAnimationFrame(raf);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+    };
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-[#0a0a0a] text-[#F5F5F5]">
+      {/* Fixed Nothing Red Scroll Progress Bar */}
+      <motion.div
+        style={{ scaleX }}
+        aria-hidden="true"
+        className="fixed top-0 left-0 right-0 z-50 h-[2px] origin-left bg-[#D71921]"
+      />
+
+      <Navbar />
+
+      <main>
+        <Hero />
+        <Marquee />
+        <Projects />
+        <Certifications />
+        <AboutArsenal />
+      </main>
+
+      <ContactFooter />
+    </div>
+  );
+}
