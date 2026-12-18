@@ -1,11 +1,20 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Mail, Send } from 'lucide-react';
 import { PROFILE } from '../data/content';
 import MagneticButton from './MagneticButton';
 
+const INQUIRY_TYPES = ['WEB BUILD', 'VIDEO EDIT', 'COLLAB'];
+
 export default function ContactFooter() {
   const [copied, setCopied] = useState(false);
+  const [formState, setFormState] = useState({
+    name: '',
+    email: '',
+    topic: 'WEB BUILD',
+    message: '',
+  });
+  const [submitStatus, setSubmitStatus] = useState('idle'); // idle | sending | sent | fallback
 
   const handleCopyEmail = async () => {
     try {
@@ -13,7 +22,6 @@ export default function ContactFooter() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2400);
     } catch {
-      // Fallback for restricted clipboard contexts
       const input = document.createElement('input');
       input.value = PROFILE.email;
       document.body.appendChild(input);
@@ -25,10 +33,54 @@ export default function ContactFooter() {
     }
   };
 
+  const handleFormSubmit = async (e) => {
+    e.preventDefault();
+    if (!formState.name.trim() || !formState.email.trim() || !formState.message.trim()) {
+      return;
+    }
+
+    setSubmitStatus('sending');
+
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${PROFILE.email}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: formState.name,
+          email: formState.email,
+          _subject: `[ARJID_//] ${formState.topic} Inquiry from ${formState.name}`,
+          topic: formState.topic,
+          message: formState.message,
+        }),
+      });
+
+      if (!res.ok) throw new Error('Form endpoint unavailable');
+
+      setSubmitStatus('sent');
+      setFormState({ name: '', email: '', topic: 'WEB BUILD', message: '' });
+      setTimeout(() => setSubmitStatus('idle'), 4500);
+    } catch {
+      // Graceful fallback to user's mail client if offline or blocked
+      const subject = encodeURIComponent(
+        `[${formState.topic}] Portfolio Inquiry from ${formState.name}`
+      );
+      const body = encodeURIComponent(
+        `Name: ${formState.name}\nEmail: ${formState.email}\nTopic: ${formState.topic}\n\n${formState.message}`
+      );
+      window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
+      setSubmitStatus('fallback');
+      setTimeout(() => setSubmitStatus('idle'), 3500);
+    }
+  };
+
   const socialLinks = [
     { label: 'GITHUB', href: PROFILE.socials.github, handle: '@arjid200' },
+    { label: 'YOUTUBE', href: PROFILE.socials.youtube, handle: '@Arjid_' },
+    { label: 'LINKEDIN', href: PROFILE.socials.linkedin, handle: 'in/arjidbiju' },
     { label: 'INSTAGRAM', href: PROFILE.socials.instagram, handle: '@arjid__' },
-    { label: 'LINKEDIN', href: PROFILE.socials.linkedin, handle: 'in/arjid200' },
   ];
 
   return (
@@ -40,7 +92,7 @@ export default function ContactFooter() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5 }}
-          className="border-b border-[#222222] pb-12"
+          className="border-b border-[#222222] pb-10"
         >
           <span className="font-mono text-xs tracking-[0.2em] text-[#D71921]">
             04 // SIGNAL
@@ -72,14 +124,159 @@ export default function ContactFooter() {
                 className="gap-2.5 border border-[#222222] bg-[#111111] px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#F5F5F5] hover:border-[#F5F5F5]"
               >
                 <Mail className="h-4 w-4" />
-                <span>TRANSMIT</span>
+                <span>{PROFILE.email}</span>
               </MagneticButton>
             </div>
           </div>
         </motion.div>
 
+        {/* Direct Transmission Contact Form + Telemetry Info */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.5 }}
+          className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12"
+        >
+          <div className="border border-[#222222] bg-[#111111] p-6 sm:p-8 lg:col-span-5">
+            <div className="flex items-center justify-between border-b border-[#222222] pb-4 font-mono text-xs tracking-[0.18em]">
+              <span className="text-[#D71921]">DIRECT CHANNEL</span>
+              <span className="text-[#888888]">IST (UTC+5:30)</span>
+            </div>
+            <h3 className="mt-5 font-display text-2xl font-bold text-[#F5F5F5]">
+              Send a transmission
+            </h3>
+            <p className="mt-3 font-sans text-sm leading-relaxed text-[#888888]">
+              Whether it&apos;s a full-stack React build, an Android Capacitor prototype, or a video edit &amp; color grade in DaVinci Resolve — drop a brief below.
+            </p>
+            <div className="mt-6 space-y-2 border-t border-[#222222] pt-5 font-mono text-xs text-[#888888]">
+              <div className="flex justify-between">
+                <span>DIRECT MAIL</span>
+                <span className="text-[#F5F5F5]">{PROFILE.email}</span>
+              </div>
+              <div className="flex justify-between">
+                <span>BASE</span>
+                <span className="text-[#F5F5F5]">KOCHI, KERALA</span>
+              </div>
+              <div className="flex justify-between">
+                <span>RESPONSE</span>
+                <span className="text-[#D71921]">&lt; 24 HOURS</span>
+              </div>
+            </div>
+          </div>
+
+          <form
+            onSubmit={handleFormSubmit}
+            className="border border-[#222222] bg-[#111111] p-6 sm:p-8 lg:col-span-7"
+          >
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-[#222222] pb-4">
+              <span className="font-mono text-xs tracking-[0.18em] text-[#F5F5F5]">
+                TRANSMISSION // FORM
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {INQUIRY_TYPES.map((type) => (
+                  <button
+                    key={type}
+                    type="button"
+                    onClick={() => setFormState((prev) => ({ ...prev, topic: type }))}
+                    className={`border px-2.5 py-1 font-mono text-[10px] tracking-[0.14em] transition-colors ${
+                      formState.topic === type
+                        ? 'border-[#D71921] bg-[#D71921] text-[#F5F5F5]'
+                        : 'border-[#222222] bg-[#0a0a0a] text-[#888888] hover:border-[#F5F5F5] hover:text-[#F5F5F5]'
+                    }`}
+                  >
+                    {type}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label
+                  htmlFor="contact-name"
+                  className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.18em] text-[#888888]"
+                >
+                  NAME
+                </label>
+                <input
+                  id="contact-name"
+                  type="text"
+                  required
+                  value={formState.name}
+                  onChange={(e) => setFormState((prev) => ({ ...prev, name: e.target.value }))}
+                  placeholder="Your name"
+                  className="w-full border border-[#222222] bg-[#0a0a0a] px-3.5 py-2.5 font-sans text-sm text-[#F5F5F5] placeholder-[#555555] outline-none transition-colors focus:border-[#D71921]"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="contact-email"
+                  className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.18em] text-[#888888]"
+                >
+                  EMAIL
+                </label>
+                <input
+                  id="contact-email"
+                  type="email"
+                  required
+                  value={formState.email}
+                  onChange={(e) => setFormState((prev) => ({ ...prev, email: e.target.value }))}
+                  placeholder="you@domain.com"
+                  className="w-full border border-[#222222] bg-[#0a0a0a] px-3.5 py-2.5 font-sans text-sm text-[#F5F5F5] placeholder-[#555555] outline-none transition-colors focus:border-[#D71921]"
+                />
+              </div>
+            </div>
+
+            <div className="mt-4">
+              <label
+                htmlFor="contact-message"
+                className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.18em] text-[#888888]"
+              >
+                MESSAGE
+              </label>
+              <textarea
+                id="contact-message"
+                rows={4}
+                required
+                value={formState.message}
+                onChange={(e) => setFormState((prev) => ({ ...prev, message: e.target.value }))}
+                placeholder="Project scope, timeline, or collaboration details..."
+                className="w-full resize-none border border-[#222222] bg-[#0a0a0a] px-3.5 py-2.5 font-sans text-sm text-[#F5F5F5] placeholder-[#555555] outline-none transition-colors focus:border-[#D71921]"
+              />
+            </div>
+
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+              <div className="font-mono text-xs">
+                {submitStatus === 'sent' && (
+                  <span className="text-[#F5F5F5]">
+                    <span className="text-[#D71921]">●</span> SIGNAL TRANSMITTED SUCCESSFULLY
+                  </span>
+                )}
+                {submitStatus === 'fallback' && (
+                  <span className="text-[#888888]">
+                    OPENING MAIL CLIENT FOR {PROFILE.email}...
+                  </span>
+                )}
+              </div>
+
+              <button
+                type="submit"
+                disabled={submitStatus === 'sending'}
+                className="inline-flex items-center gap-2 border border-[#D71921] bg-[#D71921] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#F5F5F5] transition-colors hover:bg-transparent disabled:opacity-60"
+              >
+                <Send className="h-3.5 w-3.5" />
+                <span>
+                  {submitStatus === 'sending' ? 'TRANSMITTING...' : 'SEND SIGNAL'}
+                </span>
+              </button>
+            </div>
+          </form>
+        </motion.div>
+
         {/* Social Matrix */}
-        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {socialLinks.map((social, idx) => (
             <motion.a
               key={social.label}
@@ -89,7 +286,7 @@ export default function ContactFooter() {
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.4, delay: idx * 0.08 }}
+              transition={{ duration: 0.4, delay: idx * 0.06 }}
               className="group relative flex items-center justify-between border border-[#222222] bg-[#111111] p-5 transition-colors hover:border-[#D71921]"
             >
               <div>

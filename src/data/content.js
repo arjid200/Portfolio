@@ -16,11 +16,12 @@ export const PROFILE = {
   location: 'KOCHI, IN',
   timezone: 'Asia/Kolkata',
   statusText: 'SYSTEM ONLINE // AVAILABLE FOR COLLAB',
-  email: 'arjidbiju200@gmail.com', // Replace with your preferred public contact email if different
+  email: 'arjid2006@gmail.com',
   socials: {
     github: 'https://github.com/arjid200',
     instagram: 'https://instagram.com/arjid__',
-    linkedin: 'https://linkedin.com/in/arjid200', // Update with your exact LinkedIn profile URL
+    linkedin: 'https://www.linkedin.com/in/arjidbiju/',
+    youtube: 'https://www.youtube.com/@Arjid_',
   },
 };
 
@@ -166,8 +167,20 @@ export const CREATIVE_EDITS = [
     summary:
       'Short film edited and color-graded in DaVinci Resolve (cataloged on YouTube & TMDb). Crafted pacing, narrative rhythm, and final color grade.',
     tags: ['Short Film', 'Color Grading', 'YouTube', 'TMDb'],
-    linkUrl: null, // Optional: add YouTube or TMDb URL here
+    linkUrl: 'https://www.youtube.com/@Arjid_', // Link to YouTube channel / film
     thumbnailUrl: null, // Optional: add film still URL here
+  },
+  {
+    id: 'youtube-edits',
+    index: 'EDIT // 02',
+    title: 'Visual Edits & Motion Reels',
+    role: 'Freelance Video Editor',
+    tool: 'DaVinci Resolve // Fusion',
+    summary:
+      'Ongoing cuts, rhythm-driven edits, color grades, and visual experiments published on YouTube (@Arjid_). Available for commercial, narrative, and creator post-production.',
+    tags: ['Post-Production', 'Color Grade', 'Sound Design', 'YouTube'],
+    linkUrl: 'https://www.youtube.com/@Arjid_',
+    thumbnailUrl: null,
   },
 ];
 
