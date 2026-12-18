@@ -94,7 +94,7 @@ export const PROJECTS = [
       'Formula 1 race schedule countdown dashboard and mobile companion app with IST timezone support, packaged for Android via Capacitor. Designed for zero-friction session tracking across Grand Prix weekends.',
     stack: ['React', 'Capacitor', 'JS'],
     repoUrl: 'https://github.com/arjid200/F1-Pulse',
-    liveUrl: null, // Optional: add live deployment URL
+    liveUrl: null, // Packaged as an Android APK (no web live URL)
     imageUrl: null, // Optional: drop project preview image URL here
     featured: false,
     metrics: [
@@ -362,9 +362,14 @@ export const CREATIVE_EDITS = [
     role: 'Editor & Colorist',
     tool: 'DaVinci Resolve',
     summary:
-      'Short film edited and color-graded in DaVinci Resolve (cataloged on YouTube & TMDb). Crafted pacing, narrative rhythm, and final color grade.',
-    tags: ['Short Film', 'Color Grading', 'YouTube', 'TMDb'],
-    linkUrl: 'https://www.youtube.com/@Arjid_', // Link to YouTube channel / film
+      'Short film edited and color-graded in DaVinci Resolve (cataloged on YouTube, IMDb & Letterboxd). Crafted pacing, narrative rhythm, and final color grade.',
+    tags: ['Short Film', 'Color Grading', 'YouTube', 'IMDb', 'Letterboxd'],
+    linkUrl: 'https://youtu.be/5E8lsQvd3WM',
+    links: [
+      { label: 'Watch on YouTube', url: 'https://youtu.be/5E8lsQvd3WM' },
+      { label: 'IMDb', url: 'https://www.imdb.com/title/tt26887543/' },
+      { label: 'Letterboxd', url: 'https://letterboxd.com/film/casa-a-sweet-heaven/' },
+    ],
     thumbnailUrl: null, // Optional: add film still URL here
   },
   {

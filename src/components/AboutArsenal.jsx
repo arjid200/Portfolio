@@ -159,17 +159,20 @@ export default function AboutArsenal() {
                     ))}
                   </div>
 
-                  {edit.linkUrl && (
-                    <a
-                      href={edit.linkUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 border border-[#222222] bg-[#0a0a0a] px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#F5F5F5] transition-colors hover:border-[#D71921] hover:text-[#D71921]"
-                    >
-                      <span>Watch on YouTube</span>
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
-                  )}
+                  <div className="flex flex-wrap gap-2">
+                    {(edit.links || (edit.linkUrl ? [{ label: 'Watch on YouTube', url: edit.linkUrl }] : [])).map((item) => (
+                      <a
+                        key={item.url}
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 border border-[#222222] bg-[#0a0a0a] px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#F5F5F5] transition-colors hover:border-[#D71921] hover:text-[#D71921]"
+                      >
+                        <span>{item.label}</span>
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                    ))}
+                  </div>
                 </div>
               </motion.div>
             ))}
