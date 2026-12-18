@@ -56,20 +56,21 @@
 /* Infinite marquee animation */
 @keyframes marquee-scroll {
   0% {
-    transform: translateX(0%);
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 28s linear infinite;
+  will-change: transform;
+  animation: marquee-scroll 34s linear infinite;
 }
 
-.animate-marquee:hover {
+.marquee-wrapper:hover .animate-marquee {
   animation-play-state: paused;
 }
 

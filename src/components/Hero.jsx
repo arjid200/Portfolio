@@ -269,15 +269,15 @@ export default function Hero() {
         <div className="hero-reveal-block mt-16 grid grid-cols-2 gap-4 border-t border-[#222222] pt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-[#888888] opacity-0 sm:grid-cols-4">
           <div>
             <span className="block text-[#555555]">INSTITUTION</span>
-            <span className="mt-1 block text-[#F5F5F5]">MG UNIVERSITY // BCA</span>
+            <span className="mt-1 block text-[#F5F5F5]">SWAMY SASWATHIKANANDA COLLEGE, POOTHOTTA</span>
           </div>
           <div>
             <span className="block text-[#555555]">DISCIPLINE</span>
             <span className="mt-1 block text-[#F5F5F5]">CODE + POST-PROD</span>
           </div>
           <div>
-            <span className="block text-[#555555]">COORDINATES</span>
-            <span className="mt-1 block text-[#F5F5F5]">9.9312° N, 76.2673° E</span>
+            <span className="block text-[#555555]">PRIMARY STACK</span>
+            <span className="mt-1 block text-[#F5F5F5]">REACT // PYTHON // RESOLVE</span>
           </div>
           <div>
             <span className="block text-[#555555]">INTERFACE</span>

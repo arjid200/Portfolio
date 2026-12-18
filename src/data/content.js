@@ -12,7 +12,7 @@ export const PROFILE = {
   handle: 'arjid200',
   role: '3rd-Year BCA Student & Visual Builder',
   headline: 'Engineering kinetic interfaces & visual narratives.',
-  bio: '3rd-year BCA student at MG University, Kerala, and freelance video editor & builder based in Kochi, India. Focused on high-motion web applications, data-driven tooling, and cinema-grade post-production.',
+  bio: '3rd-year BCA student at Swamy Saswathikananda College, Poothotta (MG University), and freelance video editor & builder based in Kochi, India. Focused on high-motion web applications, data-driven tooling, and cinema-grade post-production.',
   location: 'KOCHI, IN',
   timezone: 'Asia/Kolkata',
   statusText: 'SYSTEM ONLINE // AVAILABLE FOR COLLAB',
