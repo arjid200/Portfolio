@@ -106,6 +106,24 @@ export const PROJECTS = [
 ];
 
 /**
+ * EXPERIENCE / INTERNSHIPS
+ */
+export const EXPERIENCE = [
+  {
+    id: 'wahy-lab-solutions',
+    index: 'EXP // 01',
+    role: 'Python Full-Stack Developer Intern',
+    company: 'Wahy Lab Solutions',
+    location: 'Padamugal, Kakkanad, Kochi',
+    period: '01/04/2026 — 13/05/2026',
+    duration: '240 HOURS',
+    summary:
+      'Completed a 240-hour Python Full-Stack internship at Wahy Lab Solutions (ISO 9001:2015 certified) in fulfillment of BCA 5th Semester curriculum requirements.',
+    tags: ['Python', 'Full-Stack', '240 Hours', 'Kochi'],
+  },
+];
+
+/**
  * CERTIFICATIONS
  * Render as technical credential tickets.
  * Drop a certificate image URL into `imageUrl` and a verification link into `verifyUrl`.
@@ -114,6 +132,7 @@ export const CERTIFICATIONS = [
   {
     id: 'cyber-first-responder',
     code: 'CERT // 01',
+    category: 'CYBERSECURITY',
     title: 'Cyber First Responder',
     issuer: 'Zoho Learn',
     date: 'NOV 2026',
@@ -121,12 +140,13 @@ export const CERTIFICATIONS = [
     status: 'VERIFIED',
     description:
       'Verified online training modules covering incident triage, threat identification, and foundational cyber defense protocols.',
-    imageUrl: null, // Drop certificate scan/image URL here
-    verifyUrl: '#', // Replace '#' with official verification URL
+    imageUrl: null,
+    verifyUrl: '#',
   },
   {
     id: 'nasa-space-apps-2026',
     code: 'CERT // 02',
+    category: 'HACKATHON',
     title: 'NASA International Space Apps Challenge (2026)',
     issuer: 'NASA Space Apps — Kochi Local Event',
     date: 'NOV 2026',
@@ -134,24 +154,191 @@ export const CERTIFICATIONS = [
     status: 'TEAM LEAD // "LUNA."',
     description:
       'Participant and Team "Luna." Lead at the Kochi Local Event (Nov 2026), architecting TerraSleuth using 30-year NASA Earth observation datasets.',
-    imageUrl: null, // Drop certificate scan/image URL here
-    verifyUrl: '#', // Replace '#' with official verification URL
+    imageUrl: null,
+    verifyUrl: '#',
+  },
+  {
+    id: 'solution-challenge-2026',
+    code: 'CERT // 03',
+    category: 'HACKATHON',
+    title: 'Solution Challenge 2026: Build with AI',
+    issuer: 'Google for Developers // Hack2skill',
+    date: '22 JUL 2026',
+    credentialId: '2026H2S07SCBWAI-PS15445',
+    status: 'PROTOTYPE SUBMITTED',
+    description:
+      'Awarded for successful prototype submission in Solution Challenge 2026: Build with AI, solving real-world problems with Gemini AI.',
+    imageUrl: null,
+    verifyUrl: '#',
+  },
+  {
+    id: 'google-cloud-gen-ai-academy-2026',
+    code: 'CERT // 04',
+    category: 'HACKATHON',
+    title: 'Google Cloud Gen AI Academy APAC 2026 — Cohort 1',
+    issuer: 'Google Cloud // Hack2skill',
+    date: '19 MAY 2026',
+    credentialId: '2026H2S05GCGENAIAPACC1-P00741',
+    status: 'HACKATHON PARTICIPANT',
+    description:
+      'Participated in the Google Cloud Gen AI Academy APAC 2026 Cohort 1 Hackathon, building real-world AI solutions on Google Cloud.',
+    imageUrl: null,
+    verifyUrl: '#',
+  },
+  {
+    id: 'nasa-space-apps-2024',
+    code: 'CERT // 05',
+    category: 'HACKATHON',
+    title: 'NASA International Space Apps Challenge (2024)',
+    issuer: 'NASA Space Apps Challenge',
+    date: '05–06 OCT 2024',
+    credentialId: 'GALACTIC-SOLVER-2024',
+    status: 'GALACTIC PROBLEM SOLVER',
+    description:
+      'Developed an innovative project addressing the UN Sustainable Development Goals (SDGs) using space technologies.',
+    imageUrl: null,
+    verifyUrl: '#',
+  },
+  {
+    id: 'offenso-nmap-2025',
+    code: 'CERT // 06',
+    category: 'CYBERSECURITY',
+    title: 'Nmap Deep-Dive: Master Network Scanning Like a Pro',
+    issuer: 'Offenso Hackers Academy Pvt Ltd.',
+    date: '12 DEC 2025',
+    credentialId: 'OFFENSO-NMAP-2025',
+    status: 'VERIFIED',
+    description:
+      'Completed intensive cybersecurity webinar focused on network discovery, port scanning, and reconnaissance with Nmap.',
+    imageUrl: null,
+    verifyUrl: '#',
+  },
+  {
+    id: 'warnetics-cyber-carnival-2025',
+    code: 'CERT // 07',
+    category: 'CYBERSECURITY',
+    title: '3-Day Cyber Carnival Webinar',
+    issuer: 'Warnetics Pvt. Ltd. // Hackrealm Academy',
+    date: 'DEC 2025',
+    credentialId: 'HWC25120067',
+    status: 'VERIFIED',
+    description:
+      'Completed 3-day cybersecurity sessions covering Wi-Fi hacking, APK backdoor injection, phishing simulation, and dark web exploration.',
+    imageUrl: null,
+    verifyUrl: '#',
+  },
+  {
+    id: 'quizoff-2026',
+    code: 'CERT // 08',
+    category: 'AI & TECH',
+    title: "QuizOff 2026: India's Biggest AI Quiz",
+    issuer: 'CampusCrew // Unstop',
+    date: '19 JUL 2026',
+    credentialId: 'UNSTOP-QUIZOFF-2026',
+    status: '525K+ PARTICIPANTS',
+    description:
+      'Competed in QuizOff 2026 hosted on Unstop alongside 5,25,000+ students from 48,500+ institutions globally.',
+    imageUrl: null,
+    verifyUrl: '#',
+  },
+  {
+    id: 'asap-kerala-wysd-2025',
+    code: 'CERT // 09',
+    category: 'AI & TECH',
+    title: 'AI & Digital Skills — World Youth Skills Day 2025',
+    issuer: 'ASAP Kerala // CIRCLE Campaign',
+    date: '2025',
+    credentialId: 'ASAP-WYSD-2025',
+    status: 'PARTICIPANT',
+    description:
+      'Attended the peer-learning session on AI and Digital Skills organized by ASAP Kerala at Swamy Saswathikananda College.',
+    imageUrl: null,
+    verifyUrl: '#',
+  },
+  {
+    id: 'techyspot-ai-masterclass-2024',
+    code: 'CERT // 10',
+    category: 'AI & TECH',
+    title: '2-Day Online Masterclass on AI Tools',
+    issuer: 'TechySpot',
+    date: '26–27 OCT 2024',
+    credentialId: 'TECHYSPOT-AI-2024',
+    status: 'PARTICIPANT',
+    description:
+      'Completed 2-day online masterclass on AI-powered learning workflows and productivity tools.',
+    imageUrl: null,
+    verifyUrl: '#',
   },
   /*
   // TEMPLATE — Uncomment and fill in to add another certification:
   {
     id: 'new-cert-slug',
-    code: 'CERT // 03',
+    code: 'CERT // 11',
+    category: 'AI & TECH',
     title: 'Certification Title',
     issuer: 'Issuing Organization',
     date: 'MMM YYYY',
     credentialId: 'CRED-ID-000',
     status: 'VERIFIED',
     description: 'Short 1-2 sentence summary of what this credential validates.',
-    imageUrl: null, // Optional certificate preview image URL
+    imageUrl: null,
     verifyUrl: 'https://example.com/verify',
   },
   */
+];
+
+/**
+ * GOOGLE CLOUD SKILL & COMPLETION BADGES (skills.google)
+ */
+export const CLOUD_BADGES = [
+  {
+    id: 'gc-adk-agents',
+    title: 'Engineer AI Agents with Agent Development Kit (ADK)',
+    tier: 'SKILL BADGE · INTERMEDIATE',
+    date: 'APR 2026',
+  },
+  {
+    id: 'gc-arcade-base-camp',
+    title: 'Arcade Base Camp April 2026',
+    tier: 'GOOGLE SKILLS ARCADE',
+    date: 'APR 2026',
+  },
+  {
+    id: 'gc-intro-ai-agents',
+    title: 'Introduction to AI Agents',
+    tier: 'COMPLETION BADGE',
+    date: '2026',
+  },
+  {
+    id: 'gc-gemini-dsar',
+    title: 'Use Gemini for Legal Data and DSAR Responses',
+    tier: 'COMPLETION BADGE',
+    date: 'NOV 2026',
+  },
+  {
+    id: 'gc-gemini-horizon',
+    title: 'Use Gemini for Legal Regulatory Horizon Scanning',
+    tier: 'COMPLETION BADGE',
+    date: 'NOV 2026',
+  },
+  {
+    id: 'gc-gemini-nda',
+    title: 'Draft NDA Documents with Gemini',
+    tier: 'COMPLETION BADGE',
+    date: 'NOV 2026',
+  },
+  {
+    id: 'gc-gemini-redact',
+    title: 'Use Gemini to Redact Legal Documents',
+    tier: 'COMPLETION BADGE',
+    date: 'NOV 2026',
+  },
+  {
+    id: 'gc-gemini-contract',
+    title: 'Contract Review and Playbook Creation with Gemini',
+    tier: 'COMPLETION BADGE',
+    date: 'NOV 2026',
+  },
 ];
 
 /**
