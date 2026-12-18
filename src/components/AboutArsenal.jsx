@@ -4,7 +4,7 @@ import { ARSENAL, CREATIVE_EDITS, EXPERIENCE, PROFILE } from '../data/content';
 
 export default function AboutArsenal() {
   return (
-    <section id="arsenal" className="border-b border-[#222222] py-20 sm:py-28">
+    <section id="arsenal" className="scroll-mt-16 border-b border-[#222222] py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         {/* Section Header */}
         <motion.div

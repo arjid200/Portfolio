@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { Award, Cloud, ExternalLink, ShieldCheck, X } from 'lucide-react';
+import { Award, ChevronDown, ChevronUp, Cloud, ExternalLink, ShieldCheck, X } from 'lucide-react';
 import { CERTIFICATIONS, CLOUD_BADGES } from '../data/content';
 
 const CERT_FILTERS = ['ALL', 'HACKATHON', 'CYBERSECURITY', 'AI & TECH'];
@@ -31,10 +31,10 @@ function TiltCredentialCard({ cert, index, onSelect }) {
   return (
     <motion.div
       layout
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.45, delay: Math.min(index * 0.06, 0.3) }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.4, delay: Math.min(index * 0.05, 0.2) }}
       style={{ perspective: 1000 }}
     >
       <motion.article
@@ -54,24 +54,24 @@ function TiltCredentialCard({ cert, index, onSelect }) {
         className="group relative flex h-full cursor-pointer flex-col justify-between border border-[#222222] bg-[#111111] transition-colors duration-300 hover:border-[#D71921]"
       >
         {/* Top Ticket Section */}
-        <div className="p-6 sm:p-7">
+        <div className="p-4 sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-mono text-xs tracking-[0.18em] text-[#D71921]">
               {cert.code}
             </span>
-            <span className="inline-flex items-center gap-1.5 border border-[#222222] bg-[#0a0a0a] px-2.5 py-1 font-mono text-[10px] tracking-[0.16em] text-[#F5F5F5]">
+            <span className="inline-flex items-center gap-1.5 border border-[#222222] bg-[#0a0a0a] px-2 py-0.5 font-mono text-[10px] tracking-[0.14em] text-[#F5F5F5]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#D71921]" />
               {cert.status}
             </span>
           </div>
 
-          <h3 className="mt-5 font-display text-xl font-bold tracking-tight text-[#F5F5F5] sm:text-2xl">
+          <h3 className="mt-3 font-display text-lg font-bold tracking-tight text-[#F5F5F5] sm:mt-5 sm:text-2xl">
             {cert.title}
           </h3>
-          <p className="mt-2 font-mono text-xs uppercase tracking-[0.14em] text-[#888888]">
+          <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#888888] sm:mt-2 sm:text-xs">
             ISSUER // {cert.issuer}
           </p>
-          <p className="mt-4 font-sans text-sm leading-relaxed text-[#888888]">
+          <p className="mt-2.5 line-clamp-2 font-sans text-xs leading-relaxed text-[#888888] sm:mt-4 sm:line-clamp-none sm:text-sm">
             {cert.description}
           </p>
         </div>
@@ -79,13 +79,13 @@ function TiltCredentialCard({ cert, index, onSelect }) {
         <div>
           {/* Perforated Ticket Divider */}
           <div className="relative flex items-center">
-            <div className="h-4 w-2 rounded-r-full border-y border-r border-[#222222] bg-[#0a0a0a]" />
+            <div className="h-3 w-1.5 rounded-r-full border-y border-r border-[#222222] bg-[#0a0a0a] sm:h-4 sm:w-2" />
             <div className="w-full border-t border-dashed border-[#222222]" />
-            <div className="h-4 w-2 rounded-l-full border-y border-l border-[#222222] bg-[#0a0a0a]" />
+            <div className="h-3 w-1.5 rounded-l-full border-y border-l border-[#222222] bg-[#0a0a0a] sm:h-4 sm:w-2" />
           </div>
 
           {/* Bottom Ticket Stub */}
-          <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-4 font-mono text-xs sm:px-7">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 font-mono text-[11px] sm:gap-4 sm:px-7 sm:py-4 sm:text-xs">
             <div className="flex items-center gap-3 text-[#888888]">
               <span>
                 DATE: <strong className="font-normal text-[#F5F5F5]">{cert.date}</strong>
@@ -95,7 +95,7 @@ function TiltCredentialCard({ cert, index, onSelect }) {
                 ID: <strong className="font-normal text-[#F5F5F5]">{cert.credentialId}</strong>
               </span>
             </div>
-            <span className="text-[11px] uppercase tracking-[0.16em] text-[#888888] transition-colors group-hover:text-[#D71921]">
+            <span className="text-[10px] uppercase tracking-[0.16em] text-[#888888] transition-colors group-hover:text-[#D71921] sm:text-[11px]">
               VIEW TICKET →
             </span>
           </div>
@@ -108,14 +108,21 @@ function TiltCredentialCard({ cert, index, onSelect }) {
 export default function Certifications() {
   const [activeCert, setActiveCert] = useState(null);
   const [filter, setFilter] = useState('ALL');
+  const [showAllCerts, setShowAllCerts] = useState(false);
+  const [showAllBadges, setShowAllBadges] = useState(false);
 
   const filteredCerts =
     filter === 'ALL'
       ? CERTIFICATIONS
       : CERTIFICATIONS.filter((cert) => cert.category === filter);
 
+  const visibleCerts =
+    filter === 'ALL' && !showAllCerts ? filteredCerts.slice(0, 4) : filteredCerts;
+
+  const visibleBadges = showAllBadges ? CLOUD_BADGES : CLOUD_BADGES.slice(0, 4);
+
   return (
-    <section id="certifications" className="border-b border-[#222222] py-20 sm:py-28">
+    <section id="certifications" className="scroll-mt-16 border-b border-[#222222] py-16 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         {/* Section Header + Category Filter */}
         <motion.div
@@ -123,7 +130,7 @@ export default function Certifications() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5 }}
-          className="mb-10 flex flex-col justify-between gap-6 border-b border-[#222222] pb-6 lg:flex-row lg:items-end"
+          className="mb-8 flex flex-col justify-between gap-5 border-b border-[#222222] pb-6 sm:mb-10 lg:flex-row lg:items-end"
         >
           <div>
             <span className="font-mono text-xs tracking-[0.2em] text-[#D71921]">
@@ -139,7 +146,10 @@ export default function Certifications() {
               <button
                 key={cat}
                 type="button"
-                onClick={() => setFilter(cat)}
+                onClick={() => {
+                  setFilter(cat);
+                  setShowAllCerts(false);
+                }}
                 className={`border px-3 py-1.5 font-mono text-[11px] tracking-[0.16em] transition-colors ${
                   filter === cat
                     ? 'border-[#D71921] bg-[#D71921] text-[#F5F5F5]'
@@ -153,8 +163,8 @@ export default function Certifications() {
         </motion.div>
 
         {/* Credential Ticket Grid */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {filteredCerts.map((cert, index) => (
+        <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-2">
+          {visibleCerts.map((cert, index) => (
             <TiltCredentialCard
               key={cert.id}
               cert={cert}
@@ -164,44 +174,89 @@ export default function Certifications() {
           ))}
         </div>
 
+        {/* Expand / Collapse Toggle when viewing ALL */}
+        {filter === 'ALL' && filteredCerts.length > 4 && (
+          <div className="mt-6 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAllCerts((prev) => !prev)}
+              className="inline-flex items-center gap-2 border border-[#222222] bg-[#111111] px-5 py-2.5 font-mono text-xs uppercase tracking-[0.16em] text-[#F5F5F5] transition-colors hover:border-[#D71921] hover:text-[#D71921]"
+            >
+              {showAllCerts ? (
+                <>
+                  <span>SHOW LESS</span>
+                  <ChevronUp className="h-4 w-4" />
+                </>
+              ) : (
+                <>
+                  <span>VIEW ALL {filteredCerts.length} CREDENTIALS</span>
+                  <ChevronDown className="h-4 w-4" />
+                </>
+              )}
+            </button>
+          </div>
+        )}
+
         {/* Google Cloud Skill & Completion Badges Sub-Matrix */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.5 }}
-          className="mt-12 border border-[#222222] bg-[#111111] p-6 sm:p-8"
+          className="mt-10 border border-[#222222] bg-[#111111] p-4 sm:mt-12 sm:p-8"
         >
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#222222] pb-4">
             <div className="flex items-center gap-2.5 font-mono text-xs tracking-[0.18em] text-[#F5F5F5]">
               <Cloud className="h-4 w-4 text-[#D71921]" />
-              <span>GOOGLE CLOUD // SKILL &amp; COMPLETION BADGES</span>
+              <span>GOOGLE CLOUD // BADGES</span>
             </div>
             <span className="font-mono text-[11px] tracking-[0.16em] text-[#888888]">
-              {CLOUD_BADGES.length} VERIFIED BADGES
+              {CLOUD_BADGES.length} VERIFIED
             </span>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {CLOUD_BADGES.map((badge) => (
+          <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {visibleBadges.map((badge) => (
               <div
                 key={badge.id}
-                className="flex flex-col justify-between border border-[#222222] bg-[#0a0a0a] p-4 transition-colors hover:border-[#D71921]"
+                className="flex flex-col justify-between border border-[#222222] bg-[#0a0a0a] p-3.5 transition-colors hover:border-[#D71921] sm:p-4"
               >
                 <div>
                   <span className="block font-mono text-[10px] tracking-[0.15em] text-[#D71921]">
                     {badge.tier}
                   </span>
-                  <h4 className="mt-2 font-sans text-sm font-medium leading-snug text-[#F5F5F5]">
+                  <h4 className="mt-1.5 font-sans text-sm font-medium leading-snug text-[#F5F5F5]">
                     {badge.title}
                   </h4>
                 </div>
-                <span className="mt-3 block font-mono text-[10px] tracking-[0.16em] text-[#888888]">
+                <span className="mt-2.5 block font-mono text-[10px] tracking-[0.16em] text-[#888888]">
                   EARNED // {badge.date}
                 </span>
               </div>
             ))}
           </div>
+
+          {CLOUD_BADGES.length > 4 && (
+            <div className="mt-5 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setShowAllBadges((prev) => !prev)}
+                className="inline-flex items-center gap-2 border border-[#222222] bg-[#0a0a0a] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#888888] transition-colors hover:border-[#D71921] hover:text-[#F5F5F5]"
+              >
+                {showAllBadges ? (
+                  <>
+                    <span>SHOW FEWER BADGES</span>
+                    <ChevronUp className="h-3.5 w-3.5" />
+                  </>
+                ) : (
+                  <>
+                    <span>SHOW ALL {CLOUD_BADGES.length} BADGES</span>
+                    <ChevronDown className="h-3.5 w-3.5" />
+                  </>
+                )}
+              </button>
+            </div>
+          )}
         </motion.div>
       </div>
 

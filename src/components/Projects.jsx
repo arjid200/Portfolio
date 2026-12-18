@@ -115,7 +115,7 @@ export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
 
   return (
-    <section id="work" className="border-b border-[#222222] py-20 sm:py-28">
+    <section id="work" className="scroll-mt-16 border-b border-[#222222] py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         {/* Spec-Sheet Section Header */}
         <motion.div

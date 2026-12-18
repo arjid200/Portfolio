@@ -84,7 +84,7 @@ export default function ContactFooter() {
   ];
 
   return (
-    <footer id="signal" className="relative bg-[#0a0a0a] py-20 sm:py-28">
+    <footer id="signal" className="scroll-mt-16 relative bg-[#0a0a0a] py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         {/* Section Header */}
         <motion.div
@@ -309,7 +309,7 @@ export default function ContactFooter() {
             {PROFILE.wordmark} — {PROFILE.name.toUpperCase()} ({new Date().getFullYear()})
           </span>
           <span className="text-[#555555]">
-            NOTHING OS INSPIRED // MONOCHROME TELEMETRY
+            KOCHI, INDIA
           </span>
         </div>
       </div>

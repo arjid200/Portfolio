@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { animate, stagger } from 'animejs';
 import { ArrowDownRight, Github, Terminal } from 'lucide-react';
 import { PROFILE } from '../data/content';
@@ -7,25 +7,6 @@ import MagneticButton from './MagneticButton';
 export default function Hero() {
   const heroRef = useRef(null);
   const canvasRef = useRef(null);
-  const [istTime, setIstTime] = useState('');
-
-  // Live Kochi, India (IST) digital clock
-  useEffect(() => {
-    const updateClock = () => {
-      const now = new Date();
-      const formatted = new Intl.DateTimeFormat('en-GB', {
-        timeZone: PROFILE.timezone,
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: false,
-      }).format(now);
-      setIstTime(formatted);
-    };
-    updateClock();
-    const id = setInterval(updateClock, 1000);
-    return () => clearInterval(id);
-  }, []);
 
   // Anime.js v4 staggered character/word entrance reveal on mount
   useEffect(() => {
@@ -154,7 +135,12 @@ export default function Hero() {
 
   const scrollToWork = () => {
     const el = document.querySelector('#work');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    if (!el) return;
+    if (window.__lenis) {
+      window.__lenis.scrollTo(el, { offset: -56 });
+    } else {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   return (
@@ -187,10 +173,8 @@ export default function Hero() {
             <span>{PROFILE.statusText}</span>
           </div>
 
-          <div className="flex items-center gap-4 font-mono text-xs tracking-widest text-[#888888]">
-            <span>{PROFILE.location}</span>
-            <span className="text-[#222222]">|</span>
-            <span className="text-[#F5F5F5] tabular-nums">{istTime || '00:00:00'} IST</span>
+          <div className="flex items-center gap-3 font-mono text-xs tracking-widest text-[#888888]">
+            <span className="text-[#F5F5F5]">{PROFILE.location}</span>
           </div>
         </div>
 

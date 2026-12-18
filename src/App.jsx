@@ -24,6 +24,8 @@ export default function App() {
       smoothWheel: true,
     });
 
+    window.__lenis = lenis;
+
     let rafId;
     const raf = (time) => {
       lenis.raf(time);
@@ -34,6 +36,9 @@ export default function App() {
 
     return () => {
       cancelAnimationFrame(rafId);
+      if (window.__lenis === lenis) {
+        delete window.__lenis;
+      }
       lenis.destroy();
     };
   }, []);

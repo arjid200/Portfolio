@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { PROFILE } from '../data/content';
@@ -11,34 +11,23 @@ const NAV_LINKS = [
 ];
 
 export default function Navbar() {
-  const [istTime, setIstTime] = useState('');
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    const updateClock = () => {
-      const now = new Date();
-      const formatted = new Intl.DateTimeFormat('en-GB', {
-        timeZone: PROFILE.timezone,
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: false,
-      }).format(now);
-      setIstTime(formatted);
-    };
-
-    updateClock();
-    const timer = setInterval(updateClock, 1000);
-    return () => clearInterval(timer);
-  }, []);
 
   const handleScrollTo = (e, href) => {
     e.preventDefault();
     setMobileOpen(false);
-    const target = document.querySelector(href);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
-    }
+
+    setTimeout(() => {
+      const target = document.querySelector(href);
+      if (!target) return;
+
+      if (window.__lenis) {
+        window.__lenis.scrollTo(target, { offset: -56 });
+      } else {
+        const y = target.getBoundingClientRect().top + window.scrollY - 56;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    }, 60);
   };
 
   return (
@@ -73,15 +62,14 @@ export default function Navbar() {
           ))}
         </nav>
 
-        {/* Right: Live IST Clock + Mobile Toggle */}
+        {/* Right: Status Indicator + Mobile Toggle */}
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2 font-mono text-xs tracking-wider text-[#888888]">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#D71921] opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-[#D71921]" />
             </span>
-            <span className="hidden sm:inline text-[#888888]">{PROFILE.location}</span>
-            <span className="text-[#F5F5F5] tabular-nums">{istTime || '00:00:00'} IST</span>
+            <span className="text-[#F5F5F5]">{PROFILE.location}</span>
           </div>
 
           <button
@@ -89,7 +77,7 @@ export default function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex items-center justify-center border border-[#222222] bg-[#111111] p-1.5 text-[#F5F5F5] transition-colors hover:border-[#D71921] md:hidden"
+            className="inline-flex touch-manipulation items-center justify-center border border-[#222222] bg-[#111111] p-2 text-[#F5F5F5] transition-colors hover:border-[#D71921] md:hidden"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -103,7 +91,7 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden border-t border-[#222222] bg-[#0a0a0a] md:hidden"
           >
             <div className="space-y-4 px-4 py-5">
@@ -118,7 +106,7 @@ export default function Navbar() {
                     key={item.href}
                     href={item.href}
                     onClick={(e) => handleScrollTo(e, item.href)}
-                    className={`flex items-center justify-between px-4 py-3.5 font-mono text-xs tracking-[0.16em] text-[#F5F5F5] transition-colors hover:bg-[#181818] hover:text-[#D71921] ${
+                    className={`flex touch-manipulation items-center justify-between px-4 py-3.5 font-mono text-xs tracking-[0.16em] text-[#F5F5F5] transition-colors active:bg-[#1a1a1a] hover:bg-[#181818] hover:text-[#D71921] ${
                       idx !== NAV_LINKS.length - 1 ? 'border-b border-[#222222]' : ''
                     }`}
                   >
