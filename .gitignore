@@ -1,5 +1,6 @@
 node_modules
 dist
 certifs
+ARJCERTS
 .DS_Store
 *.local

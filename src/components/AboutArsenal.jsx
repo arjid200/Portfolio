@@ -1,8 +1,10 @@
-import { motion } from 'framer-motion';
-import { Briefcase, Clapperboard, Cpu, ExternalLink, MapPin } from 'lucide-react';
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Briefcase, Clapperboard, Cpu, ExternalLink, FileCheck2, MapPin, X } from 'lucide-react';
 import { ARSENAL, CREATIVE_EDITS, EXPERIENCE, PROFILE } from '../data/content';
 
 export default function AboutArsenal() {
+  const [activeInternshipCert, setActiveInternshipCert] = useState(null);
   return (
     <section id="arsenal" className="scroll-mt-16 border-b border-[#222222] py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
@@ -79,15 +81,28 @@ export default function AboutArsenal() {
                   {exp.summary}
                 </p>
 
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {exp.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="border border-[#222222] bg-[#0a0a0a] px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-[#F5F5F5]"
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap gap-2">
+                    {exp.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="border border-[#222222] bg-[#0a0a0a] px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-[#F5F5F5]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  {exp.imageUrl && (
+                    <button
+                      type="button"
+                      onClick={() => setActiveInternshipCert(exp)}
+                      className="inline-flex items-center gap-1.5 border border-[#222222] bg-[#0a0a0a] px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#F5F5F5] transition-colors hover:border-[#D71921] hover:text-[#D71921]"
                     >
-                      {tag}
-                    </span>
-                  ))}
+                      <FileCheck2 className="h-3.5 w-3.5 text-[#D71921]" />
+                      <span>View Certificate</span>
+                    </button>
+                  )}
                 </div>
               </motion.div>
             ))}
@@ -194,6 +209,55 @@ export default function AboutArsenal() {
           </div>
         </div>
       </div>
+
+      {/* Internship Certificate Lightbox Modal */}
+      <AnimatePresence>
+        {activeInternshipCert && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setActiveInternshipCert(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+          >
+            <motion.div
+              initial={{ scale: 0.94, opacity: 0, y: 16 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.95, opacity: 0, y: 10 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-xl border border-[#222222] bg-[#111111] p-6 sm:p-8"
+            >
+              <div className="flex items-start justify-between gap-4 border-b border-[#222222] pb-4">
+                <div>
+                  <span className="font-mono text-xs tracking-[0.18em] text-[#D71921]">
+                    {activeInternshipCert.index} // {activeInternshipCert.duration}
+                  </span>
+                  <h3 className="mt-2 font-display text-2xl font-bold text-[#F5F5F5]">
+                    {activeInternshipCert.company}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveInternshipCert(null)}
+                  aria-label="Close internship certificate preview"
+                  className="border border-[#222222] bg-[#0a0a0a] p-2 text-[#888888] transition-colors hover:border-[#D71921] hover:text-[#F5F5F5]"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              <div className="mt-5 overflow-hidden border border-[#222222] bg-[#050505]">
+                <img
+                  src={activeInternshipCert.imageUrl}
+                  alt={`${activeInternshipCert.company} internship certificate`}
+                  className="max-h-[60vh] w-full object-contain"
+                />
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

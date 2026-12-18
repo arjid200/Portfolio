@@ -216,24 +216,40 @@ export default function Certifications() {
           </div>
 
           <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {visibleBadges.map((badge) => (
-              <div
-                key={badge.id}
-                className="flex flex-col justify-between border border-[#222222] bg-[#0a0a0a] p-3.5 transition-colors hover:border-[#D71921] sm:p-4"
-              >
-                <div>
-                  <span className="block font-mono text-[10px] tracking-[0.15em] text-[#D71921]">
-                    {badge.tier}
+            {visibleBadges.map((badge) => {
+              const CardWrapper = badge.verifyUrl ? 'a' : 'div';
+              const linkProps = badge.verifyUrl
+                ? {
+                    href: badge.verifyUrl,
+                    target: '_blank',
+                    rel: 'noopener noreferrer',
+                  }
+                : {};
+              return (
+                <CardWrapper
+                  key={badge.id}
+                  {...linkProps}
+                  className="group flex flex-col justify-between border border-[#222222] bg-[#0a0a0a] p-3.5 transition-colors hover:border-[#D71921] sm:p-4"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="block font-mono text-[10px] tracking-[0.15em] text-[#D71921]">
+                        {badge.tier}
+                      </span>
+                      {badge.verifyUrl && (
+                        <ExternalLink className="h-3 w-3 shrink-0 text-[#888888] transition-colors group-hover:text-[#D71921]" />
+                      )}
+                    </div>
+                    <h4 className="mt-1.5 font-sans text-sm font-medium leading-snug text-[#F5F5F5]">
+                      {badge.title}
+                    </h4>
+                  </div>
+                  <span className="mt-2.5 block font-mono text-[10px] tracking-[0.16em] text-[#888888]">
+                    {badge.verifyUrl ? `VERIFY // ${badge.date}` : `EARNED // ${badge.date}`}
                   </span>
-                  <h4 className="mt-1.5 font-sans text-sm font-medium leading-snug text-[#F5F5F5]">
-                    {badge.title}
-                  </h4>
-                </div>
-                <span className="mt-2.5 block font-mono text-[10px] tracking-[0.16em] text-[#888888]">
-                  EARNED // {badge.date}
-                </span>
-              </div>
-            ))}
+                </CardWrapper>
+              );
+            })}
           </div>
 
           {CLOUD_BADGES.length > 4 && (
@@ -298,15 +314,23 @@ export default function Certifications() {
 
               {/* Certificate Record Frame */}
               <div className="mt-5 overflow-hidden border border-[#222222] bg-[#0a0a0a]">
-                <div className="dot-matrix-surface flex h-44 flex-col items-center justify-center p-6 text-center">
-                  <Award className="h-9 w-9 text-[#D71921]" />
-                  <p className="mt-3 font-mono text-xs uppercase tracking-[0.18em] text-[#F5F5F5]">
-                    CREDENTIAL RECORD // {activeCert.status}
-                  </p>
-                  <p className="mt-1 font-mono text-[11px] text-[#888888]">
-                    Issued {activeCert.date} by {activeCert.issuer}
-                  </p>
-                </div>
+                {activeCert.imageUrl ? (
+                  <img
+                    src={activeCert.imageUrl}
+                    alt={`${activeCert.title} certificate`}
+                    className="max-h-[55vh] w-full bg-[#050505] object-contain"
+                  />
+                ) : (
+                  <div className="dot-matrix-surface flex h-44 flex-col items-center justify-center p-6 text-center">
+                    <Award className="h-9 w-9 text-[#D71921]" />
+                    <p className="mt-3 font-mono text-xs uppercase tracking-[0.18em] text-[#F5F5F5]">
+                      CREDENTIAL RECORD // {activeCert.status}
+                    </p>
+                    <p className="mt-1 font-mono text-[11px] text-[#888888]">
+                      Issued {activeCert.date} by {activeCert.issuer}
+                    </p>
+                  </div>
+                )}
               </div>
 
               <p className="mt-5 font-sans text-sm leading-relaxed text-[#888888]">

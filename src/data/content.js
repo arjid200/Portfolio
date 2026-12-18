@@ -120,6 +120,7 @@ export const EXPERIENCE = [
     summary:
       'Completed a 240-hour Python Full-Stack internship at Wahy Lab Solutions (ISO 9001:2015 certified) in fulfillment of BCA 5th Semester curriculum requirements.',
     tags: ['Python', 'Full-Stack', '240 Hours', 'Kochi'],
+    imageUrl: '/certs/wahy-internship-2026.jpg',
   },
 ];
 
@@ -134,13 +135,13 @@ export const CERTIFICATIONS = [
     code: 'CERT // 01',
     category: 'CYBERSECURITY',
     title: 'Cyber First Responder',
-    issuer: 'Zoho Learn',
+    issuer: 'Kerala Police // Cyber Division',
     date: 'NOV 2026',
-    credentialId: 'ZL-CFR-2026',
+    credentialId: 'KP-CFR-2026',
     status: 'VERIFIED',
     description:
-      'Verified online training modules covering incident triage, threat identification, and foundational cyber defense protocols.',
-    imageUrl: null,
+      'Completed the Kerala Police Cyber First Responder awareness programme and cyber safety pledge covering incident triage and foundational cyber defense.',
+    imageUrl: '/certs/cyber-first-responder.jpg',
     verifyUrl: '#',
   },
   {
@@ -149,12 +150,12 @@ export const CERTIFICATIONS = [
     category: 'HACKATHON',
     title: 'NASA International Space Apps Challenge (2026)',
     issuer: 'NASA Space Apps — Kochi Local Event',
-    date: 'NOV 2026',
+    date: '14–15 NOV 2026',
     credentialId: 'LUNA-LEAD-2026',
-    status: 'TEAM LEAD // "LUNA."',
+    status: 'GALACTIC PROBLEM SOLVER',
     description:
       'Participant and Team "Luna." Lead at the Kochi Local Event (Nov 2026), architecting TerraSleuth using 30-year NASA Earth observation datasets.',
-    imageUrl: null,
+    imageUrl: '/certs/nasa-2026.png',
     verifyUrl: '#',
   },
   {
@@ -168,7 +169,7 @@ export const CERTIFICATIONS = [
     status: 'PROTOTYPE SUBMITTED',
     description:
       'Awarded for successful prototype submission in Solution Challenge 2026: Build with AI, solving real-world problems with Gemini AI.',
-    imageUrl: null,
+    imageUrl: '/certs/solution-challenge-2026.jpg',
     verifyUrl: '#',
   },
   {
@@ -182,7 +183,7 @@ export const CERTIFICATIONS = [
     status: 'HACKATHON PARTICIPANT',
     description:
       'Participated in the Google Cloud Gen AI Academy APAC 2026 Cohort 1 Hackathon, building real-world AI solutions on Google Cloud.',
-    imageUrl: null,
+    imageUrl: '/certs/genai-academy-2026.jpg',
     verifyUrl: '#',
   },
   {
@@ -196,7 +197,7 @@ export const CERTIFICATIONS = [
     status: 'GALACTIC PROBLEM SOLVER',
     description:
       'Developed an innovative project addressing the UN Sustainable Development Goals (SDGs) using space technologies.',
-    imageUrl: null,
+    imageUrl: '/certs/nasa-2024.jpg',
     verifyUrl: '#',
   },
   {
@@ -210,7 +211,7 @@ export const CERTIFICATIONS = [
     status: 'VERIFIED',
     description:
       'Completed intensive cybersecurity webinar focused on network discovery, port scanning, and reconnaissance with Nmap.',
-    imageUrl: null,
+    imageUrl: '/certs/offenso-nmap-2025.jpg',
     verifyUrl: '#',
   },
   {
@@ -219,12 +220,12 @@ export const CERTIFICATIONS = [
     category: 'CYBERSECURITY',
     title: '3-Day Cyber Carnival Webinar',
     issuer: 'Warnetics Pvt. Ltd. // Hackrealm Academy',
-    date: 'DEC 2025',
+    date: '14–28 DEC 2025',
     credentialId: 'HWC25120067',
     status: 'VERIFIED',
     description:
       'Completed 3-day cybersecurity sessions covering Wi-Fi hacking, APK backdoor injection, phishing simulation, and dark web exploration.',
-    imageUrl: null,
+    imageUrl: '/certs/hackrealm-cyber-carnival-2025.png',
     verifyUrl: '#',
   },
   {
@@ -238,7 +239,7 @@ export const CERTIFICATIONS = [
     status: '525K+ PARTICIPANTS',
     description:
       'Competed in QuizOff 2026 hosted on Unstop alongside 5,25,000+ students from 48,500+ institutions globally.',
-    imageUrl: null,
+    imageUrl: '/certs/campuscrew-quizoff-2026.png',
     verifyUrl: '#',
   },
   {
@@ -252,7 +253,7 @@ export const CERTIFICATIONS = [
     status: 'PARTICIPANT',
     description:
       'Attended the peer-learning session on AI and Digital Skills organized by ASAP Kerala at Swamy Saswathikananda College.',
-    imageUrl: null,
+    imageUrl: '/certs/asap-wysd-2025.jpg',
     verifyUrl: '#',
   },
   {
@@ -266,7 +267,7 @@ export const CERTIFICATIONS = [
     status: 'PARTICIPANT',
     description:
       'Completed 2-day online masterclass on AI-powered learning workflows and productivity tools.',
-    imageUrl: null,
+    imageUrl: '/certs/techyspot-ai-2024.png',
     verifyUrl: '#',
   },
   /*
@@ -296,48 +297,57 @@ export const CLOUD_BADGES = [
     title: 'Engineer AI Agents with Agent Development Kit (ADK)',
     tier: 'SKILL BADGE · INTERMEDIATE',
     date: 'APR 2026',
+    imageUrl: '/certs/gc-adk-skill-badge.png',
+    verifyUrl: 'https://www.skills.google/public_profiles/8f15ed50-fc60-4ea6-aa2a-32cf70bec226/badges/23760508',
   },
   {
     id: 'gc-arcade-base-camp',
     title: 'Arcade Base Camp April 2026',
     tier: 'GOOGLE SKILLS ARCADE',
     date: 'APR 2026',
+    verifyUrl: 'https://www.skills.google/public_profiles/8f15ed50-fc60-4ea6-aa2a-32cf70bec226/badges/23869475',
   },
   {
     id: 'gc-intro-ai-agents',
     title: 'Introduction to AI Agents',
     tier: 'COMPLETION BADGE',
     date: '2026',
+    verifyUrl: 'https://www.skills.google/public_profiles/8f15ed50-fc60-4ea6-aa2a-32cf70bec226/badges/28954593',
   },
   {
     id: 'gc-gemini-dsar',
     title: 'Use Gemini for Legal Data and DSAR Responses',
     tier: 'COMPLETION BADGE',
     date: 'NOV 2026',
+    verifyUrl: 'https://www.skills.google/public_profiles/8f15ed50-fc60-4ea6-aa2a-32cf70bec226/badges/29682366',
   },
   {
     id: 'gc-gemini-horizon',
     title: 'Use Gemini for Legal Regulatory Horizon Scanning',
     tier: 'COMPLETION BADGE',
     date: 'NOV 2026',
+    verifyUrl: 'https://www.skills.google/public_profiles/8f15ed50-fc60-4ea6-aa2a-32cf70bec226/badges/29682353',
   },
   {
     id: 'gc-gemini-nda',
     title: 'Draft NDA Documents with Gemini',
     tier: 'COMPLETION BADGE',
     date: 'NOV 2026',
+    verifyUrl: 'https://www.skills.google/public_profiles/8f15ed50-fc60-4ea6-aa2a-32cf70bec226/badges/29682454',
   },
   {
     id: 'gc-gemini-redact',
     title: 'Use Gemini to Redact Legal Documents',
     tier: 'COMPLETION BADGE',
     date: 'NOV 2026',
+    verifyUrl: 'https://www.skills.google/public_profiles/8f15ed50-fc60-4ea6-aa2a-32cf70bec226/badges/29682433',
   },
   {
     id: 'gc-gemini-contract',
     title: 'Contract Review and Playbook Creation with Gemini',
     tier: 'COMPLETION BADGE',
     date: 'NOV 2026',
+    verifyUrl: 'https://www.skills.google/public_profiles/8f15ed50-fc60-4ea6-aa2a-32cf70bec226/badges/29682390',
   },
 ];
 
