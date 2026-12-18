@@ -69,7 +69,7 @@ export default function Navbar() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#D71921] opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-[#D71921]" />
             </span>
-            <span className="text-[#F5F5F5]">{PROFILE.location}</span>
+            <span className="text-[#F5F5F5]">ONLINE</span>
           </div>
 
           <button
