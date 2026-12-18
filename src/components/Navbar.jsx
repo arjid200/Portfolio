@@ -62,15 +62,16 @@ export default function Navbar() {
           ))}
         </nav>
 
-        {/* Right: Status Indicator + Mobile Toggle */}
+        {/* Right: Quick Signal CTA + Mobile Toggle */}
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 font-mono text-xs tracking-wider text-[#888888]">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#D71921] opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#D71921]" />
-            </span>
-            <span className="text-[#F5F5F5]">ONLINE</span>
-          </div>
+          <a
+            href="#signal"
+            onClick={(e) => handleScrollTo(e, '#signal')}
+            className="inline-flex items-center gap-1.5 border border-[#222222] bg-[#111111] px-3 py-1.5 font-mono text-[11px] tracking-[0.14em] text-[#F5F5F5] transition-colors hover:border-[#D71921] hover:text-[#D71921]"
+          >
+            <span>SIGNAL</span>
+            <ArrowUpRight className="h-3.5 w-3.5 text-[#D71921]" />
+          </a>
 
           <button
             type="button"
