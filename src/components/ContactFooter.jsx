@@ -354,7 +354,7 @@ export default function ContactFooter() {
         {/* Brutalist Bottom Bar */}
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-[#222222] pt-6 font-mono text-xs text-[#888888] sm:flex-row sm:items-center">
           <span>
-            {PROFILE.wordmark} — {PROFILE.name.toUpperCase()} ({new Date().getFullYear()})
+            © {new Date().getFullYear()} Arjid_ // Arjid Biju. All rights reserved.
           </span>
           <span className="text-[#555555]">
             KOCHI, INDIA
