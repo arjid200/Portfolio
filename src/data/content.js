@@ -17,6 +17,7 @@ export const PROFILE = {
   timezone: 'Asia/Kolkata',
   statusText: 'SYSTEM ONLINE // AVAILABLE FOR COLLAB',
   email: 'arjid2006@gmail.com',
+  resumeUrl: '/Arjid_Biju_Resume.pdf',
   socials: {
     github: 'https://github.com/arjid200',
     instagram: 'https://instagram.com/arjid__',

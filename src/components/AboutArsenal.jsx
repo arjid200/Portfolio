@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Briefcase, Clapperboard, Cpu, ExternalLink, FileCheck2, MapPin, X } from 'lucide-react';
+import { Briefcase, Clapperboard, Cpu, Download, ExternalLink, FileCheck2, MapPin, X } from 'lucide-react';
 import { ARSENAL, CREATIVE_EDITS, EXPERIENCE, PROFILE } from '../data/content';
 
 export default function AboutArsenal() {
@@ -49,6 +49,16 @@ export default function AboutArsenal() {
               <p className="mt-5 font-sans text-base leading-relaxed text-[#F5F5F5]/90 sm:text-lg">
                 {PROFILE.bio}
               </p>
+              <div className="mt-6 border-t border-[#222222] pt-4">
+                <a
+                  href={PROFILE.resumeUrl}
+                  download="Arjid_Biju_Resume.pdf"
+                  className="inline-flex items-center gap-2 border border-[#222222] bg-[#0a0a0a] px-4 py-2 font-mono text-xs uppercase tracking-[0.16em] text-[#F5F5F5] transition-colors hover:border-[#D71921] hover:text-[#D71921]"
+                >
+                  <Download className="h-3.5 w-3.5 text-[#D71921]" />
+                  <span>Download Resume (PDF)</span>
+                </a>
+              </div>
             </motion.div>
 
             {/* Internship / Experience Card */}

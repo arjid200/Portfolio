@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { animate, stagger } from 'animejs';
-import { ArrowDownRight, Github, Terminal } from 'lucide-react';
+import { ArrowDownRight, Download, Github, Terminal } from 'lucide-react';
 import { PROFILE } from '../data/content';
 import MagneticButton from './MagneticButton';
 
@@ -275,6 +275,16 @@ export default function Hero() {
               >
                 <Github className="h-4 w-4" />
                 <span>GitHub</span>
+              </MagneticButton>
+
+              <MagneticButton
+                as="a"
+                href={PROFILE.resumeUrl}
+                download="Arjid_Biju_Resume.pdf"
+                className="gap-2.5 border border-[#222222] bg-[#111111] px-5 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#F5F5F5] hover:border-[#D71921] hover:text-[#D71921]"
+              >
+                <Download className="h-4 w-4 text-[#D71921]" />
+                <span>Resume</span>
               </MagneticButton>
             </div>
           </div>
