@@ -1,13 +1,25 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Check, Copy, Mail, Send } from 'lucide-react';
 import { PROFILE } from '../data/content';
 import MagneticButton from './MagneticButton';
 
 const INQUIRY_TYPES = ['WEB BUILD', 'VIDEO EDIT', 'COLLAB'];
+const COOLDOWN_KEY = 'arjid_signal_cooldown_until';
+const COOLDOWN_SECONDS = 60;
 
 export default function ContactFooter() {
   const [copied, setCopied] = useState(false);
+  const [honey, setHoney] = useState('');
+  const [cooldownSeconds, setCooldownSeconds] = useState(() => {
+    try {
+      const until = Number(localStorage.getItem(COOLDOWN_KEY) || 0);
+      const diff = Math.ceil((until - Date.now()) / 1000);
+      return diff > 0 ? diff : 0;
+    } catch {
+      return 0;
+    }
+  });
   const [formState, setFormState] = useState({
     name: '',
     email: '',
@@ -15,6 +27,14 @@ export default function ContactFooter() {
     message: '',
   });
   const [submitStatus, setSubmitStatus] = useState('idle'); // idle | sending | sent | fallback
+
+  useEffect(() => {
+    if (cooldownSeconds <= 0) return undefined;
+    const timer = setInterval(() => {
+      setCooldownSeconds((prev) => (prev > 1 ? prev - 1 : 0));
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [cooldownSeconds]);
 
   const handleCopyEmail = async () => {
     try {
@@ -35,6 +55,12 @@ export default function ContactFooter() {
 
   const handleFormSubmit = async (e) => {
     e.preventDefault();
+    if (honey.trim() !== '') {
+      // Bot filled the honeypot field; silently ignore
+      setSubmitStatus('sent');
+      return;
+    }
+    if (cooldownSeconds > 0) return;
     if (!formState.name.trim() || !formState.email.trim() || !formState.message.trim()) {
       return;
     }
@@ -52,6 +78,7 @@ export default function ContactFooter() {
           name: formState.name,
           email: formState.email,
           _subject: `[ARJID_//] ${formState.topic} Inquiry from ${formState.name}`,
+          _honey: '',
           topic: formState.topic,
           message: formState.message,
         }),
@@ -59,6 +86,12 @@ export default function ContactFooter() {
 
       if (!res.ok) throw new Error('Form endpoint unavailable');
 
+      try {
+        localStorage.setItem(COOLDOWN_KEY, String(Date.now() + COOLDOWN_SECONDS * 1000));
+      } catch {
+        // Ignore storage errors in private browsing
+      }
+      setCooldownSeconds(COOLDOWN_SECONDS);
       setSubmitStatus('sent');
       setFormState({ name: '', email: '', topic: 'WEB BUILD', message: '' });
       setTimeout(() => setSubmitStatus('idle'), 4500);
@@ -169,6 +202,17 @@ export default function ContactFooter() {
             onSubmit={handleFormSubmit}
             className="border border-[#222222] bg-[#111111] p-6 sm:p-8 lg:col-span-7"
           >
+            {/* Honeypot field for bot protection */}
+            <input
+              type="text"
+              name="_honey"
+              value={honey}
+              onChange={(e) => setHoney(e.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="hidden"
+            />
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-[#222222] pb-4">
               <span className="font-mono text-xs tracking-[0.18em] text-[#F5F5F5]">
                 TRANSMISSION // FORM
@@ -263,12 +307,16 @@ export default function ContactFooter() {
 
               <button
                 type="submit"
-                disabled={submitStatus === 'sending'}
-                className="inline-flex items-center gap-2 border border-[#D71921] bg-[#D71921] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#F5F5F5] transition-colors hover:bg-transparent disabled:opacity-60"
+                disabled={submitStatus === 'sending' || cooldownSeconds > 0}
+                className="inline-flex items-center gap-2 border border-[#D71921] bg-[#D71921] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#F5F5F5] transition-colors hover:bg-transparent disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <Send className="h-3.5 w-3.5" />
                 <span>
-                  {submitStatus === 'sending' ? 'TRANSMITTING...' : 'SEND SIGNAL'}
+                  {submitStatus === 'sending'
+                    ? 'TRANSMITTING...'
+                    : cooldownSeconds > 0
+                      ? `COOLDOWN (${cooldownSeconds}S)`
+                      : 'SEND SIGNAL'}
                 </span>
               </button>
             </div>
