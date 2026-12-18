@@ -257,10 +257,10 @@ export default function Hero() {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="grid grid-cols-2 gap-3">
               <MagneticButton
                 onClick={scrollToWork}
-                className="group gap-2.5 border border-[#D71921] bg-[#D71921] px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#F5F5F5] hover:bg-transparent hover:text-[#F5F5F5]"
+                className="group col-span-2 w-full justify-between gap-2.5 border border-[#D71921] bg-[#D71921] px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#F5F5F5] hover:bg-transparent hover:text-[#F5F5F5]"
               >
                 <span>View Work</span>
                 <ArrowDownRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
@@ -271,7 +271,7 @@ export default function Hero() {
                 href={PROFILE.socials.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="gap-2.5 border border-[#222222] bg-[#111111] px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#F5F5F5] hover:border-[#F5F5F5]"
+                className="w-full justify-center gap-2 border border-[#222222] bg-[#111111] px-4 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#F5F5F5] hover:border-[#F5F5F5]"
               >
                 <Github className="h-4 w-4" />
                 <span>GitHub</span>
@@ -281,7 +281,7 @@ export default function Hero() {
                 as="a"
                 href={PROFILE.resumeUrl}
                 download="Arjid_Biju_Resume.pdf"
-                className="gap-2.5 border border-[#222222] bg-[#111111] px-5 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#F5F5F5] hover:border-[#D71921] hover:text-[#D71921]"
+                className="w-full justify-center gap-2 border border-[#222222] bg-[#111111] px-4 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#F5F5F5] hover:border-[#D71921] hover:text-[#D71921]"
               >
                 <Download className="h-4 w-4 text-[#D71921]" />
                 <span>Resume</span>
