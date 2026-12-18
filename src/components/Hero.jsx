@@ -10,6 +10,22 @@ export default function Hero() {
 
   // Anime.js v4 staggered character/word entrance reveal on mount
   useEffect(() => {
+    const idBarAnim = animate('.hero-id-bar', {
+      translateX: [-14, 0],
+      opacity: [0, 1],
+      duration: 500,
+      delay: 40,
+      ease: 'outExpo',
+    });
+
+    const idCharAnim = animate('.hero-id-char', {
+      translateY: [8, 0],
+      opacity: [0, 1],
+      duration: 360,
+      delay: stagger(22, { start: 90 }),
+      ease: 'outExpo',
+    });
+
     const anim = animate('.hero-reveal-char', {
       translateY: [36, 0],
       opacity: [0, 1],
@@ -27,6 +43,8 @@ export default function Hero() {
     });
 
     return () => {
+      idBarAnim?.pause?.();
+      idCharAnim?.pause?.();
       anim?.pause?.();
       subAnim?.pause?.();
     };
@@ -182,9 +200,22 @@ export default function Hero() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-end">
           {/* Left: Oversized Display Title */}
           <div className="lg:col-span-8">
-            <div className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-[#888888]">
+            <div className="hero-id-bar mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-[#888888] opacity-0">
               <Terminal className="h-3.5 w-3.5 text-[#D71921]" />
-              <span>ID // @{PROFILE.handle}</span>
+              <span aria-label={`ID // @${PROFILE.handle}`}>
+                {`ID // @${PROFILE.handle}`.split('').map((char, idx) => (
+                  <span
+                    key={`id-${idx}`}
+                    className="hero-id-char inline-block opacity-0"
+                  >
+                    {char === ' ' ? '\u00A0' : char}
+                  </span>
+                ))}
+              </span>
+              <span
+                aria-hidden="true"
+                className="inline-block h-3 w-1.5 animate-pulse bg-[#D71921]"
+              />
             </div>
 
             <h1
