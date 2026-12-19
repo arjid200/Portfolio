@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Check, Copy, Mail, Send } from 'lucide-react';
 import { PROFILE } from '../data/content';
 import MagneticButton from './MagneticButton';
+import { playClick, playSuccess, playTick } from '../utils/sfx';
 
 const INQUIRY_TYPES = ['WEB BUILD', 'VIDEO EDIT', 'COLLAB'];
 const COOLDOWN_KEY = 'arjid_signal_cooldown_until';
@@ -39,6 +40,7 @@ export default function ContactFooter() {
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(PROFILE.email);
+      playSuccess();
       setCopied(true);
       setTimeout(() => setCopied(false), 2400);
     } catch {
@@ -48,6 +50,7 @@ export default function ContactFooter() {
       input.select();
       document.execCommand('copy');
       document.body.removeChild(input);
+      playSuccess();
       setCopied(true);
       setTimeout(() => setCopied(false), 2400);
     }
@@ -92,6 +95,7 @@ export default function ContactFooter() {
         // Ignore storage errors in private browsing
       }
       setCooldownSeconds(COOLDOWN_SECONDS);
+      playSuccess();
       setSubmitStatus('sent');
       setFormState({ name: '', email: '', topic: 'WEB BUILD', message: '' });
       setTimeout(() => setSubmitStatus('idle'), 4500);
@@ -222,7 +226,11 @@ export default function ContactFooter() {
                   <button
                     key={type}
                     type="button"
-                    onClick={() => setFormState((prev) => ({ ...prev, topic: type }))}
+                    onMouseEnter={playTick}
+                    onClick={() => {
+                      playClick();
+                      setFormState((prev) => ({ ...prev, topic: type }));
+                    }}
                     className={`border px-2.5 py-1 font-mono text-[10px] tracking-[0.14em] transition-colors ${
                       formState.topic === type
                         ? 'border-[#D71921] bg-[#D71921] text-[#F5F5F5]'

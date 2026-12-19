@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Briefcase, Clapperboard, Cpu, Download, ExternalLink, FileCheck2, MapPin, X } from 'lucide-react';
 import { ARSENAL, CREATIVE_EDITS, EXPERIENCE, PROFILE } from '../data/content';
+import { playModalOpen, playTick } from '../utils/sfx';
 
 export default function AboutArsenal() {
   const [activeInternshipCert, setActiveInternshipCert] = useState(null);
@@ -111,7 +112,11 @@ export default function AboutArsenal() {
                   {exp.imageUrl && (
                     <button
                       type="button"
-                      onClick={() => setActiveInternshipCert(exp)}
+                      onMouseEnter={playTick}
+                      onClick={() => {
+                        playModalOpen();
+                        setActiveInternshipCert(exp);
+                      }}
                       className="inline-flex items-center gap-1.5 border border-[#222222] bg-[#0a0a0a] px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#F5F5F5] transition-colors hover:border-[#D71921] hover:text-[#D71921]"
                     >
                       <FileCheck2 className="h-3.5 w-3.5 text-[#D71921]" />

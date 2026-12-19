@@ -1,11 +1,14 @@
 import { useRef } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
+import { playClick, playTick } from '../utils/sfx';
 
 export default function MagneticButton({
   children,
   className = '',
   strength = 0.28,
   as = 'button',
+  onMouseEnter,
+  onClick,
   ...props
 }) {
   const ref = useRef(null);
@@ -38,6 +41,14 @@ export default function MagneticButton({
       style={{ x: smoothX, y: smoothY }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
+      onMouseEnter={(e) => {
+        playTick();
+        onMouseEnter?.(e);
+      }}
+      onClick={(e) => {
+        playClick();
+        onClick?.(e);
+      }}
       whileTap={{ scale: 0.97 }}
       className={`inline-flex items-center justify-center transition-colors duration-200 ${className}`}
       {...props}

@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, Volume2, VolumeX, X } from 'lucide-react';
 import { PROFILE } from '../data/content';
+import { isSfxEnabled, playClick, playTick, subscribeSfx, toggleSfx } from '../utils/sfx';
 
 const NAV_LINKS = [
   { label: '01 WORK', href: '#work' },
@@ -12,9 +13,15 @@ const NAV_LINKS = [
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [sfxOn, setSfxOn] = useState(() => isSfxEnabled());
+
+  useEffect(() => {
+    return subscribeSfx(setSfxOn);
+  }, []);
 
   const handleScrollTo = (e, href) => {
     e.preventDefault();
+    playClick();
     setMobileOpen(false);
 
     setTimeout(() => {
@@ -41,6 +48,7 @@ export default function Navbar() {
         {/* Wordmark */}
         <a
           href="#top"
+          onMouseEnter={playTick}
           onClick={(e) => handleScrollTo(e, '#top')}
           className="font-mono text-sm font-bold tracking-[0.18em] text-[#F5F5F5] transition-colors hover:text-[#D71921]"
         >
@@ -53,6 +61,7 @@ export default function Navbar() {
             <a
               key={item.href}
               href={item.href}
+              onMouseEnter={playTick}
               onClick={(e) => handleScrollTo(e, item.href)}
               className="group relative font-mono text-xs tracking-[0.14em] text-[#888888] transition-colors hover:text-[#F5F5F5]"
             >
@@ -62,10 +71,30 @@ export default function Navbar() {
           ))}
         </nav>
 
-        {/* Right: Quick Signal CTA + Mobile Toggle */}
-        <div className="flex items-center gap-3">
+        {/* Right: SFX Toggle + Quick Signal CTA + Mobile Toggle */}
+        <div className="flex items-center gap-2 sm:gap-3">
+          <button
+            type="button"
+            onClick={() => toggleSfx()}
+            onMouseEnter={playTick}
+            aria-label={sfxOn ? 'Mute sound effects' : 'Enable sound effects'}
+            className={`inline-flex items-center gap-1.5 border px-2.5 py-1.5 font-mono text-[10px] tracking-[0.14em] transition-colors sm:text-[11px] ${
+              sfxOn
+                ? 'border-[#D71921] bg-[#111111] text-[#F5F5F5]'
+                : 'border-[#222222] bg-[#111111] text-[#888888] hover:border-[#F5F5F5] hover:text-[#F5F5F5]'
+            }`}
+          >
+            {sfxOn ? (
+              <Volume2 className="h-3.5 w-3.5 text-[#D71921]" />
+            ) : (
+              <VolumeX className="h-3.5 w-3.5" />
+            )}
+            <span>SFX: {sfxOn ? 'ON' : 'OFF'}</span>
+          </button>
+
           <a
             href="#signal"
+            onMouseEnter={playTick}
             onClick={(e) => handleScrollTo(e, '#signal')}
             className="inline-flex items-center gap-1.5 border border-[#222222] bg-[#111111] px-3 py-1.5 font-mono text-[11px] tracking-[0.14em] text-[#F5F5F5] transition-colors hover:border-[#D71921] hover:text-[#D71921]"
           >
@@ -75,7 +104,10 @@ export default function Navbar() {
 
           <button
             type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
+            onClick={() => {
+              playClick();
+              setMobileOpen((prev) => !prev);
+            }}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             className="inline-flex touch-manipulation items-center justify-center border border-[#222222] bg-[#111111] p-2 text-[#F5F5F5] transition-colors hover:border-[#D71921] md:hidden"

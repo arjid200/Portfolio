@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { Award, ChevronDown, ChevronUp, Cloud, ExternalLink, ShieldCheck, X } from 'lucide-react';
 import { CERTIFICATIONS, CLOUD_BADGES } from '../data/content';
+import { playClick, playModalOpen, playTick } from '../utils/sfx';
 
 const CERT_FILTERS = ['ALL', 'HACKATHON', 'CYBERSECURITY', 'AI & TECH'];
 
@@ -41,8 +42,12 @@ function TiltCredentialCard({ cert, index, onSelect }) {
         ref={cardRef}
         style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
         onMouseMove={handleMouseMove}
+        onMouseEnter={playTick}
         onMouseLeave={handleMouseLeave}
-        onClick={() => onSelect(cert)}
+        onClick={() => {
+          playModalOpen();
+          onSelect(cert);
+        }}
         role="button"
         tabIndex={0}
         onKeyDown={(e) => {
@@ -146,7 +151,9 @@ export default function Certifications() {
               <button
                 key={cat}
                 type="button"
+                onMouseEnter={playTick}
                 onClick={() => {
+                  playClick();
                   setFilter(cat);
                   setShowAllCerts(false);
                 }}

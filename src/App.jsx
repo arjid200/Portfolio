@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Lenis from 'lenis';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import Navbar from './components/Navbar';
@@ -8,8 +8,15 @@ import Projects from './components/Projects';
 import Certifications from './components/Certifications';
 import AboutArsenal from './components/AboutArsenal';
 import ContactFooter from './components/ContactFooter';
+import NotFound from './components/NotFound';
+
+function isKnownRoute(pathname) {
+  return pathname === '/' || pathname === '' || pathname === '/index.html';
+}
 
 export default function App() {
+  const [pathname, setPathname] = useState(() => window.location.pathname);
+
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 180,
@@ -18,6 +25,14 @@ export default function App() {
   });
 
   useEffect(() => {
+    const onPopState = () => setPathname(window.location.pathname);
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  useEffect(() => {
+    if (!isKnownRoute(pathname)) return undefined;
+
     const lenis = new Lenis({
       duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -41,7 +56,11 @@ export default function App() {
       }
       lenis.destroy();
     };
-  }, []);
+  }, [pathname]);
+
+  if (!isKnownRoute(pathname)) {
+    return <NotFound />;
+  }
 
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-[#F5F5F5]">

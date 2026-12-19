@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, ExternalLink, Github, X } from 'lucide-react';
 import { PROJECTS } from '../data/content';
+import { playClick, playModalOpen, playTick } from '../utils/sfx';
 
 function SpotlightCard({ project, index, onSelect }) {
   const [coords, setCoords] = useState({ x: 0, y: 0 });
@@ -23,9 +24,15 @@ function SpotlightCard({ project, index, onSelect }) {
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.5, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
       onMouseMove={handleMouseMove}
-      onMouseEnter={() => setIsHovered(true)}
+      onMouseEnter={() => {
+        setIsHovered(true);
+        playTick();
+      }}
       onMouseLeave={() => setIsHovered(false)}
-      onClick={() => onSelect(project)}
+      onClick={() => {
+        playModalOpen();
+        onSelect(project);
+      }}
       role="button"
       tabIndex={0}
       onKeyDown={(e) => {
