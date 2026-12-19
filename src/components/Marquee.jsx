@@ -1,4 +1,5 @@
 import { MARQUEE_STACK } from '../data/content';
+import { playTick } from '../utils/sfx';
 
 // Duplicate enough times per track so a single track exceeds wide viewports
 const TRACK_ITEMS = [...MARQUEE_STACK, ...MARQUEE_STACK];
@@ -9,6 +10,7 @@ function MarqueeTrack({ prefix }) {
       {TRACK_ITEMS.map((tech, idx) => (
         <div
           key={`${prefix}-${tech}-${idx}`}
+          onMouseEnter={playTick}
           className="group/item flex items-center"
         >
           <span className="relative inline-flex items-center gap-2 px-6 py-1 font-mono text-xs font-medium tracking-[0.22em] text-[#888888] transition-all duration-300 group-hover/marquee:text-[#F5F5F5]/80 group-hover/item:-translate-y-0.5 group-hover/item:scale-105 group-hover/item:text-[#F5F5F5] sm:text-sm">

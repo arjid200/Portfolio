@@ -7,6 +7,7 @@ export default function MagneticButton({
   className = '',
   strength = 0.28,
   as = 'button',
+  muteDefaultClick = false,
   onMouseEnter,
   onClick,
   ...props
@@ -46,7 +47,7 @@ export default function MagneticButton({
         onMouseEnter?.(e);
       }}
       onClick={(e) => {
-        playClick();
+        if (!muteDefaultClick) playClick();
         onClick?.(e);
       }}
       whileTap={{ scale: 0.97 }}

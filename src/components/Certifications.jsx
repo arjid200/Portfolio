@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { Award, ChevronDown, ChevronUp, Cloud, ExternalLink, ShieldCheck, X } from 'lucide-react';
 import { CERTIFICATIONS, CLOUD_BADGES } from '../data/content';
-import { playClick, playModalOpen, playTick } from '../utils/sfx';
+import { playCardHover, playClick, playModalClose, playModalOpen, playTabSwitch, playTick } from '../utils/sfx';
 
 const CERT_FILTERS = ['ALL', 'HACKATHON', 'CYBERSECURITY', 'AI & TECH'];
 
@@ -42,7 +42,7 @@ function TiltCredentialCard({ cert, index, onSelect }) {
         ref={cardRef}
         style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
         onMouseMove={handleMouseMove}
-        onMouseEnter={playTick}
+        onMouseEnter={playCardHover}
         onMouseLeave={handleMouseLeave}
         onClick={() => {
           playModalOpen();
@@ -153,7 +153,7 @@ export default function Certifications() {
                 type="button"
                 onMouseEnter={playTick}
                 onClick={() => {
-                  playClick();
+                  playTabSwitch();
                   setFilter(cat);
                   setShowAllCerts(false);
                 }}
@@ -186,7 +186,11 @@ export default function Certifications() {
           <div className="mt-6 flex justify-center">
             <button
               type="button"
-              onClick={() => setShowAllCerts((prev) => !prev)}
+              onMouseEnter={playTick}
+              onClick={() => {
+                playClick();
+                setShowAllCerts((prev) => !prev);
+              }}
               className="inline-flex items-center gap-2 border border-[#222222] bg-[#111111] px-5 py-2.5 font-mono text-xs uppercase tracking-[0.16em] text-[#F5F5F5] transition-colors hover:border-[#D71921] hover:text-[#D71921]"
             >
               {showAllCerts ? (
@@ -263,7 +267,11 @@ export default function Certifications() {
             <div className="mt-5 flex justify-center">
               <button
                 type="button"
-                onClick={() => setShowAllBadges((prev) => !prev)}
+                onMouseEnter={playTick}
+                onClick={() => {
+                  playClick();
+                  setShowAllBadges((prev) => !prev);
+                }}
                 className="inline-flex items-center gap-2 border border-[#222222] bg-[#0a0a0a] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#888888] transition-colors hover:border-[#D71921] hover:text-[#F5F5F5]"
               >
                 {showAllBadges ? (
@@ -290,7 +298,10 @@ export default function Certifications() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setActiveCert(null)}
+            onClick={() => {
+              playModalClose();
+              setActiveCert(null);
+            }}
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
           >
             <motion.div
@@ -311,7 +322,10 @@ export default function Certifications() {
                   </h3>
                 </div>
                 <button
-                  onClick={() => setActiveCert(null)}
+                  onClick={() => {
+                    playModalClose();
+                    setActiveCert(null);
+                  }}
                   aria-label="Close credential preview"
                   className="border border-[#222222] bg-[#0a0a0a] p-2 text-[#888888] transition-colors hover:border-[#D71921] hover:text-[#F5F5F5]"
                 >

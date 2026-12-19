@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Briefcase, Clapperboard, Cpu, Download, ExternalLink, FileCheck2, MapPin, X } from 'lucide-react';
 import { ARSENAL, CREATIVE_EDITS, EXPERIENCE, PROFILE } from '../data/content';
-import { playModalOpen, playTick } from '../utils/sfx';
+import { playCardHover, playClick, playDownload, playModalClose, playModalOpen, playTick } from '../utils/sfx';
 
 export default function AboutArsenal() {
   const [activeInternshipCert, setActiveInternshipCert] = useState(null);
@@ -57,6 +57,8 @@ export default function AboutArsenal() {
                 <a
                   href={PROFILE.resumeUrl}
                   download="Arjid_Biju_Resume.pdf"
+                  onMouseEnter={playTick}
+                  onClick={() => playDownload()}
                   className="inline-flex items-center gap-2 border border-[#222222] bg-[#0a0a0a] px-4 py-2 font-mono text-xs uppercase tracking-[0.16em] text-[#F5F5F5] transition-colors hover:border-[#D71921] hover:text-[#D71921]"
                 >
                   <Download className="h-3.5 w-3.5 text-[#D71921]" />
@@ -224,6 +226,7 @@ export default function AboutArsenal() {
                   {category.items.map((item) => (
                     <div
                       key={item}
+                      onMouseEnter={playTick}
                       className="flex items-center gap-2 border border-[#222222] bg-[#0a0a0a] px-3 py-2.5 font-mono text-xs text-[#F5F5F5] transition-colors hover:border-[#D71921]"
                     >
                       <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#D71921]" />
@@ -244,7 +247,10 @@ export default function AboutArsenal() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setActiveInternshipCert(null)}
+            onClick={() => {
+              playModalClose();
+              setActiveInternshipCert(null);
+            }}
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
           >
             <motion.div
@@ -266,7 +272,10 @@ export default function AboutArsenal() {
                 </div>
                 <button
                   type="button"
-                  onClick={() => setActiveInternshipCert(null)}
+                  onClick={() => {
+                    playModalClose();
+                    setActiveInternshipCert(null);
+                  }}
                   aria-label="Close internship certificate preview"
                   className="border border-[#222222] bg-[#0a0a0a] p-2 text-[#888888] transition-colors hover:border-[#D71921] hover:text-[#F5F5F5]"
                 >

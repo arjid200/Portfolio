@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Check, Copy, Mail, Send } from 'lucide-react';
 import { PROFILE } from '../data/content';
 import MagneticButton from './MagneticButton';
-import { playClick, playSuccess, playTick } from '../utils/sfx';
+import { playCardHover, playClick, playInputFocus, playSuccess, playTabSwitch, playTick, playTransmit } from '../utils/sfx';
 
 const INQUIRY_TYPES = ['WEB BUILD', 'VIDEO EDIT', 'COLLAB'];
 const COOLDOWN_KEY = 'arjid_signal_cooldown_until';
@@ -69,6 +69,7 @@ export default function ContactFooter() {
     }
 
     setSubmitStatus('sending');
+    playTransmit();
 
     try {
       const res = await fetch(`https://formsubmit.co/ajax/${PROFILE.email}`, {
@@ -149,6 +150,7 @@ export default function ContactFooter() {
             <div className="flex flex-wrap items-center gap-4">
               <MagneticButton
                 onClick={handleCopyEmail}
+                muteDefaultClick
                 className="gap-2.5 border border-[#D71921] bg-[#D71921] px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#F5F5F5] hover:bg-transparent"
               >
                 {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
@@ -228,7 +230,7 @@ export default function ContactFooter() {
                     type="button"
                     onMouseEnter={playTick}
                     onClick={() => {
-                      playClick();
+                      playTabSwitch();
                       setFormState((prev) => ({ ...prev, topic: type }));
                     }}
                     className={`border px-2.5 py-1 font-mono text-[10px] tracking-[0.14em] transition-colors ${
@@ -256,6 +258,7 @@ export default function ContactFooter() {
                   type="text"
                   required
                   value={formState.name}
+                  onFocus={playInputFocus}
                   onChange={(e) => setFormState((prev) => ({ ...prev, name: e.target.value }))}
                   placeholder="Your name"
                   className="w-full border border-[#222222] bg-[#0a0a0a] px-3.5 py-2.5 font-sans text-sm text-[#F5F5F5] placeholder-[#555555] outline-none transition-colors focus:border-[#D71921]"
@@ -274,6 +277,7 @@ export default function ContactFooter() {
                   type="email"
                   required
                   value={formState.email}
+                  onFocus={playInputFocus}
                   onChange={(e) => setFormState((prev) => ({ ...prev, email: e.target.value }))}
                   placeholder="you@domain.com"
                   className="w-full border border-[#222222] bg-[#0a0a0a] px-3.5 py-2.5 font-sans text-sm text-[#F5F5F5] placeholder-[#555555] outline-none transition-colors focus:border-[#D71921]"
@@ -293,6 +297,7 @@ export default function ContactFooter() {
                 rows={4}
                 required
                 value={formState.message}
+                onFocus={playInputFocus}
                 onChange={(e) => setFormState((prev) => ({ ...prev, message: e.target.value }))}
                 placeholder="Project scope, timeline, or collaboration details..."
                 className="w-full resize-none border border-[#222222] bg-[#0a0a0a] px-3.5 py-2.5 font-sans text-sm text-[#F5F5F5] placeholder-[#555555] outline-none transition-colors focus:border-[#D71921]"
@@ -343,6 +348,8 @@ export default function ContactFooter() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.4, delay: idx * 0.06 }}
+              onMouseEnter={playCardHover}
+              onClick={playClick}
               className="group relative flex items-center justify-between border border-[#222222] bg-[#111111] p-5 transition-colors hover:border-[#D71921]"
             >
               <div>

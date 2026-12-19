@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, ExternalLink, Github, X } from 'lucide-react';
 import { PROJECTS } from '../data/content';
-import { playClick, playModalOpen, playTick } from '../utils/sfx';
+import { playCardHover, playClick, playModalClose, playModalOpen, playTick } from '../utils/sfx';
 
 function SpotlightCard({ project, index, onSelect }) {
   const [coords, setCoords] = useState({ x: 0, y: 0 });
@@ -26,7 +26,7 @@ function SpotlightCard({ project, index, onSelect }) {
       onMouseMove={handleMouseMove}
       onMouseEnter={() => {
         setIsHovered(true);
-        playTick();
+        playCardHover();
       }}
       onMouseLeave={() => setIsHovered(false)}
       onClick={() => {
@@ -165,7 +165,10 @@ export default function Projects() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setSelectedProject(null)}
+            onClick={() => {
+              playModalClose();
+              setSelectedProject(null);
+            }}
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
           >
             <motion.div
@@ -188,7 +191,10 @@ export default function Projects() {
                 </div>
 
                 <button
-                  onClick={() => setSelectedProject(null)}
+                  onClick={() => {
+                    playModalClose();
+                    setSelectedProject(null);
+                  }}
                   aria-label="Close project details"
                   className="border border-[#222222] bg-[#0a0a0a] p-2 text-[#888888] transition-colors hover:border-[#D71921] hover:text-[#F5F5F5]"
                 >

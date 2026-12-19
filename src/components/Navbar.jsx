@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Menu, Volume2, VolumeX, X } from 'lucide-react';
 import { PROFILE } from '../data/content';
-import { isSfxEnabled, playClick, playTick, subscribeSfx, toggleSfx } from '../utils/sfx';
+import { isSfxEnabled, playClick, playDrawerToggle, playTick, subscribeSfx, toggleSfx } from '../utils/sfx';
 
 const NAV_LINKS = [
   { label: '01 WORK', href: '#work' },
@@ -105,8 +105,9 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => {
-              playClick();
-              setMobileOpen((prev) => !prev);
+              const next = !mobileOpen;
+              playDrawerToggle(next);
+              setMobileOpen(next);
             }}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}

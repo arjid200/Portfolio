@@ -3,6 +3,7 @@ import { animate, stagger } from 'animejs';
 import { ArrowDownRight, Download, Github, Terminal } from 'lucide-react';
 import { PROFILE } from '../data/content';
 import MagneticButton from './MagneticButton';
+import { playDownload } from '../utils/sfx';
 
 export default function Hero() {
   const heroRef = useRef(null);
@@ -281,6 +282,8 @@ export default function Hero() {
                 as="a"
                 href={PROFILE.resumeUrl}
                 download="Arjid_Biju_Resume.pdf"
+                muteDefaultClick
+                onClick={() => playDownload()}
                 className="w-full justify-center gap-2 border border-[#222222] bg-[#111111] px-4 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#F5F5F5] hover:border-[#D71921] hover:text-[#D71921]"
               >
                 <Download className="h-4 w-4 text-[#D71921]" />
