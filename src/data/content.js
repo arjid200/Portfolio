@@ -104,6 +104,26 @@ export const PROJECTS = [
       { label: 'RUNTIME', value: 'CAPACITOR' },
     ],
   },
+  {
+    id: 'nyxplayer',
+    index: '04',
+    title: 'NYXplayer',
+    category: 'ANDROID TV // MEDIA',
+    year: '2026',
+    tagline: 'Telegram-backed media player for Google TV & Android TV.',
+    summary:
+      'A Telegram-backed media player for Google TV & Android TV built with Jetpack Compose, Media3 (ExoPlayer + FFmpeg), and TDLib. Engineered for lean-back TV navigation and native media playback.',
+    stack: ['Kotlin', 'Jetpack Compose', 'Media3', 'TDLib'],
+    repoUrl: 'https://github.com/arjid200/NYXplayer',
+    liveUrl: null,
+    imageUrl: null,
+    featured: true,
+    metrics: [
+      { label: 'PLATFORM', value: 'GOOGLE / ANDROID TV' },
+      { label: 'ENGINE', value: 'MEDIA3 + FFMPEG' },
+      { label: 'BACKEND', value: 'TDLIB (TELEGRAM)' },
+    ],
+  },
 ];
 
 /**
