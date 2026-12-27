@@ -1,13 +1,21 @@
 import { useEffect, useRef } from 'react';
 import { animate, stagger } from 'animejs';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDownRight, Download, Github, Terminal } from 'lucide-react';
 import { PROFILE } from '../data/content';
 import MagneticButton from './MagneticButton';
-import { playDownload } from '../utils/sfx';
+import { playDownload, playTick } from '../utils/sfx';
 
 export default function Hero() {
   const heroRef = useRef(null);
   const canvasRef = useRef(null);
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+  const heroY = useTransform(scrollYProgress, [0, 1], [0, 72]);
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.15]);
 
   // Anime.js v4 staggered character/word entrance reveal on mount
   useEffect(() => {
@@ -92,47 +100,58 @@ export default function Hero() {
     container.addEventListener('mousemove', handleMouseMove);
     container.addEventListener('mouseleave', handleMouseLeave);
 
+    let isVisible = true;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+      },
+      { threshold: 0.01 }
+    );
+    observer.observe(container);
+
     const render = () => {
-      ctx.clearRect(0, 0, width, height);
+      if (isVisible) {
+        ctx.clearRect(0, 0, width, height);
 
-      const cols = Math.ceil(width / spacing) + 1;
-      const rows = Math.ceil(height / spacing) + 1;
+        const cols = Math.ceil(width / spacing) + 1;
+        const rows = Math.ceil(height / spacing) + 1;
 
-      for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
-          const baseX = c * spacing;
-          const baseY = r * spacing;
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const baseX = c * spacing;
+            const baseY = r * spacing;
 
-          let drawX = baseX;
-          let drawY = baseY;
-          let alpha = 0.09;
-          let radius = 1.1;
-          let isRed = false;
+            let drawX = baseX;
+            let drawY = baseY;
+            let alpha = 0.09;
+            let radius = 1.1;
+            let isRed = false;
 
-          if (mouse.active) {
-            const dx = mouse.x - baseX;
-            const dy = mouse.y - baseY;
-            const dist = Math.hypot(dx, dy);
+            if (mouse.active) {
+              const dx = mouse.x - baseX;
+              const dy = mouse.y - baseY;
+              const dist = Math.hypot(dx, dy);
 
-            if (dist < influenceRadius) {
-              const force = 1 - dist / influenceRadius;
-              // Subtle attraction/shift toward cursor
-              drawX += dx * force * 0.14;
-              drawY += dy * force * 0.14;
-              alpha = 0.09 + force * 0.55;
-              radius = 1.1 + force * 1.4;
-              if (dist < 42 && (r + c) % 5 === 0) {
-                isRed = true;
+              if (dist < influenceRadius) {
+                const force = 1 - dist / influenceRadius;
+                // Subtle attraction/shift toward cursor
+                drawX += dx * force * 0.14;
+                drawY += dy * force * 0.14;
+                alpha = 0.09 + force * 0.55;
+                radius = 1.1 + force * 1.4;
+                if (dist < 42 && (r + c) % 5 === 0) {
+                  isRed = true;
+                }
               }
             }
-          }
 
-          ctx.beginPath();
-          ctx.arc(drawX, drawY, radius, 0, Math.PI * 2);
-          ctx.fillStyle = isRed
-            ? `rgba(215, 25, 33, ${Math.min(alpha + 0.2, 0.95)})`
-            : `rgba(245, 245, 245, ${alpha})`;
-          ctx.fill();
+            ctx.beginPath();
+            ctx.arc(drawX, drawY, radius, 0, Math.PI * 2);
+            ctx.fillStyle = isRed
+              ? `rgba(215, 25, 33, ${Math.min(alpha + 0.2, 0.95)})`
+              : `rgba(245, 245, 245, ${alpha})`;
+            ctx.fill();
+          }
         }
       }
 
@@ -143,6 +162,7 @@ export default function Hero() {
 
     return () => {
       cancelAnimationFrame(animationFrameId);
+      observer.disconnect();
       window.removeEventListener('resize', resize);
       container.removeEventListener('mousemove', handleMouseMove);
       container.removeEventListener('mouseleave', handleMouseLeave);
@@ -181,7 +201,10 @@ export default function Hero() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_40%,#0a0a0a_100%)]"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-20 sm:px-8 lg:py-28">
+      <motion.div
+        style={{ y: heroY, opacity: heroOpacity }}
+        className="relative z-10 mx-auto w-full max-w-7xl px-4 py-20 sm:px-8 lg:py-28"
+      >
         {/* Top Telemetry Bar */}
         <div className="hero-reveal-block mb-10 flex flex-wrap items-center justify-between gap-4 border border-[#222222] bg-[#111111]/90 px-4 py-2.5 opacity-0">
           <div className="flex items-center gap-3 font-mono text-xs tracking-[0.14em] text-[#F5F5F5]">
@@ -295,24 +318,24 @@ export default function Hero() {
 
         {/* Bottom Spec Strip */}
         <div className="hero-reveal-block mt-16 grid grid-cols-2 gap-4 border-t border-[#222222] pt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-[#888888] opacity-0 sm:grid-cols-4">
-          <div>
-            <span className="block text-[#555555]">INSTITUTION</span>
+          <div onMouseEnter={playTick} className="group transition-transform duration-200 hover:-translate-y-0.5">
+            <span className="block text-[#555555] transition-colors group-hover:text-[#D71921]">INSTITUTION</span>
             <span className="mt-1 block text-[#F5F5F5]">SWAMY SASWATHIKANANDA COLLEGE, POOTHOTTA</span>
           </div>
-          <div>
-            <span className="block text-[#555555]">DISCIPLINE</span>
+          <div onMouseEnter={playTick} className="group transition-transform duration-200 hover:-translate-y-0.5">
+            <span className="block text-[#555555] transition-colors group-hover:text-[#D71921]">DISCIPLINE</span>
             <span className="mt-1 block text-[#F5F5F5]">CODE + POST-PROD</span>
           </div>
-          <div>
-            <span className="block text-[#555555]">PRIMARY STACK</span>
+          <div onMouseEnter={playTick} className="group transition-transform duration-200 hover:-translate-y-0.5">
+            <span className="block text-[#555555] transition-colors group-hover:text-[#D71921]">PRIMARY STACK</span>
             <span className="mt-1 block text-[#F5F5F5]">REACT // PYTHON // RESOLVE</span>
           </div>
-          <div>
-            <span className="block text-[#555555]">INTERFACE</span>
+          <div onMouseEnter={playTick} className="group transition-transform duration-200 hover:-translate-y-0.5">
+            <span className="block text-[#555555] transition-colors group-hover:text-[#D71921]">INTERFACE</span>
             <span className="mt-1 block text-[#D71921]">60FPS // KINETIC</span>
           </div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

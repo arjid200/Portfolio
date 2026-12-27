@@ -224,24 +224,34 @@ export default function ContactFooter() {
                 TRANSMISSION // FORM
               </span>
               <div className="flex flex-wrap gap-2">
-                {INQUIRY_TYPES.map((type) => (
-                  <button
-                    key={type}
-                    type="button"
-                    onMouseEnter={playTick}
-                    onClick={() => {
-                      playTabSwitch();
-                      setFormState((prev) => ({ ...prev, topic: type }));
-                    }}
-                    className={`border px-2.5 py-1 font-mono text-[10px] tracking-[0.14em] transition-colors ${
-                      formState.topic === type
-                        ? 'border-[#D71921] bg-[#D71921] text-[#F5F5F5]'
-                        : 'border-[#222222] bg-[#0a0a0a] text-[#888888] hover:border-[#F5F5F5] hover:text-[#F5F5F5]'
-                    }`}
-                  >
-                    {type}
-                  </button>
-                ))}
+                {INQUIRY_TYPES.map((type) => {
+                  const active = formState.topic === type;
+                  return (
+                    <button
+                      key={type}
+                      type="button"
+                      onMouseEnter={playTick}
+                      onClick={() => {
+                        playTabSwitch();
+                        setFormState((prev) => ({ ...prev, topic: type }));
+                      }}
+                      className={`relative border px-2.5 py-1 font-mono text-[10px] tracking-[0.14em] transition-colors ${
+                        active
+                          ? 'border-[#D71921] text-[#F5F5F5]'
+                          : 'border-[#222222] bg-[#0a0a0a] text-[#888888] hover:border-[#F5F5F5] hover:text-[#F5F5F5]'
+                      }`}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="topic-active-pill"
+                          transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                          className="absolute inset-0 bg-[#D71921]"
+                        />
+                      )}
+                      <span className="relative z-10">{type}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
@@ -318,12 +328,13 @@ export default function ContactFooter() {
                 )}
               </div>
 
-              <button
+              <motion.button
                 type="submit"
+                whileTap={{ scale: 0.97 }}
                 disabled={submitStatus === 'sending' || cooldownSeconds > 0}
-                className="inline-flex items-center gap-2 border border-[#D71921] bg-[#D71921] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#F5F5F5] transition-colors hover:bg-transparent disabled:cursor-not-allowed disabled:opacity-60"
+                className="group inline-flex items-center gap-2 border border-[#D71921] bg-[#D71921] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#F5F5F5] transition-colors hover:bg-transparent disabled:cursor-not-allowed disabled:opacity-60"
               >
-                <Send className="h-3.5 w-3.5" />
+                <Send className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 <span>
                   {submitStatus === 'sending'
                     ? 'TRANSMITTING...'
@@ -331,7 +342,7 @@ export default function ContactFooter() {
                       ? `COOLDOWN (${cooldownSeconds}S)`
                       : 'SEND SIGNAL'}
                 </span>
-              </button>
+              </motion.button>
             </div>
           </form>
         </motion.div>

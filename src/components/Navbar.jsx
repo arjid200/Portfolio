@@ -5,18 +5,39 @@ import { PROFILE } from '../data/content';
 import { isSfxEnabled, playClick, playDrawerToggle, playTick, subscribeSfx, toggleSfx } from '../utils/sfx';
 
 const NAV_LINKS = [
-  { label: '01 WORK', href: '#work' },
-  { label: '02 CERTS', href: '#certifications' },
-  { label: '03 ARSENAL', href: '#arsenal' },
-  { label: '04 SIGNAL', href: '#signal' },
+  { label: '01 WORK', href: '#work', id: 'work' },
+  { label: '02 CERTS', href: '#certifications', id: 'certifications' },
+  { label: '03 ARSENAL', href: '#arsenal', id: 'arsenal' },
+  { label: '04 SIGNAL', href: '#signal', id: 'signal' },
 ];
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [sfxOn, setSfxOn] = useState(() => isSfxEnabled());
+  const [activeSection, setActiveSection] = useState('');
 
   useEffect(() => {
     return subscribeSfx(setSfxOn);
+  }, []);
+
+  // Scroll-spy for sliding active section indicator
+  useEffect(() => {
+    const sections = NAV_LINKS.map((l) => document.getElementById(l.id)).filter(Boolean);
+    if (!sections.length) return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: '-35% 0px -50% 0px', threshold: 0 }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+    return () => observer.disconnect();
   }, []);
 
   const handleScrollTo = (e, href) => {
@@ -49,32 +70,52 @@ export default function Navbar() {
         <a
           href="#top"
           onMouseEnter={playTick}
-          onClick={(e) => handleScrollTo(e, '#top')}
-          className="font-mono text-sm font-bold tracking-[0.18em] text-[#F5F5F5] transition-colors hover:text-[#D71921]"
+          onClick={(e) => {
+            setActiveSection('');
+            handleScrollTo(e, '#top');
+          }}
+          className="group font-mono text-sm font-bold tracking-[0.18em] text-[#F5F5F5] transition-colors hover:text-[#D71921]"
         >
-          {PROFILE.wordmark}
+          <span>ARJID</span>
+          <span className="inline-block text-[#D71921] transition-transform duration-200 group-hover:translate-x-0.5">
+            _//
+          </span>
         </a>
 
-        {/* Desktop Anchor Links */}
+        {/* Desktop Anchor Links with sliding active indicator */}
         <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
-          {NAV_LINKS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              onMouseEnter={playTick}
-              onClick={(e) => handleScrollTo(e, item.href)}
-              className="group relative font-mono text-xs tracking-[0.14em] text-[#888888] transition-colors hover:text-[#F5F5F5]"
-            >
-              {item.label}
-              <span className="absolute -bottom-1 left-0 h-[1px] w-0 bg-[#D71921] transition-all duration-300 group-hover:w-full" />
-            </a>
-          ))}
+          {NAV_LINKS.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                onMouseEnter={playTick}
+                onClick={(e) => handleScrollTo(e, item.href)}
+                className={`group relative py-1 font-mono text-xs tracking-[0.14em] transition-colors ${
+                  isActive ? 'text-[#F5F5F5]' : 'text-[#888888] hover:text-[#F5F5F5]'
+                }`}
+              >
+                {item.label}
+                {isActive ? (
+                  <motion.span
+                    layoutId="nav-active-line"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    className="absolute -bottom-0.5 left-0 right-0 h-[1.5px] bg-[#D71921]"
+                  />
+                ) : (
+                  <span className="absolute -bottom-0.5 left-0 h-[1px] w-0 bg-[#D71921] transition-all duration-300 group-hover:w-full" />
+                )}
+              </a>
+            );
+          })}
         </nav>
 
         {/* Right: SFX Toggle + Quick Signal CTA + Mobile Toggle */}
         <div className="flex items-center gap-2 sm:gap-3">
-          <button
+          <motion.button
             type="button"
+            whileTap={{ scale: 0.94 }}
             onClick={() => toggleSfx()}
             onMouseEnter={playTick}
             aria-label={sfxOn ? 'Mute sound effects' : 'Enable sound effects'}
@@ -90,17 +131,18 @@ export default function Navbar() {
               <VolumeX className="h-3.5 w-3.5" />
             )}
             <span>SFX: {sfxOn ? 'ON' : 'OFF'}</span>
-          </button>
+          </motion.button>
 
-          <a
+          <motion.a
             href="#signal"
+            whileTap={{ scale: 0.95 }}
             onMouseEnter={playTick}
             onClick={(e) => handleScrollTo(e, '#signal')}
-            className="inline-flex items-center gap-1.5 border border-[#222222] bg-[#111111] px-3 py-1.5 font-mono text-[11px] tracking-[0.14em] text-[#F5F5F5] transition-colors hover:border-[#D71921] hover:text-[#D71921]"
+            className="group inline-flex items-center gap-1.5 border border-[#222222] bg-[#111111] px-3 py-1.5 font-mono text-[11px] tracking-[0.14em] text-[#F5F5F5] transition-colors hover:border-[#D71921] hover:text-[#D71921]"
           >
             <span>SIGNAL</span>
-            <ArrowUpRight className="h-3.5 w-3.5 text-[#D71921]" />
-          </a>
+            <ArrowUpRight className="h-3.5 w-3.5 text-[#D71921] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </motion.a>
 
           <button
             type="button"
@@ -125,7 +167,7 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden border-t border-[#222222] bg-[#0a0a0a] md:hidden"
           >
             <div className="space-y-4 px-4 py-5">
@@ -136,9 +178,12 @@ export default function Navbar() {
 
               <nav className="flex flex-col border border-[#222222] bg-[#111111]" aria-label="Mobile">
                 {NAV_LINKS.map((item, idx) => (
-                  <a
+                  <motion.a
                     key={item.href}
                     href={item.href}
+                    initial={{ x: -12, opacity: 0 }}
+                    animate={{ x: 0, opacity: 1 }}
+                    transition={{ delay: idx * 0.04, duration: 0.2 }}
                     onClick={(e) => handleScrollTo(e, item.href)}
                     className={`flex touch-manipulation items-center justify-between px-4 py-3.5 font-mono text-xs tracking-[0.16em] text-[#F5F5F5] transition-colors active:bg-[#1a1a1a] hover:bg-[#181818] hover:text-[#D71921] ${
                       idx !== NAV_LINKS.length - 1 ? 'border-b border-[#222222]' : ''
@@ -146,7 +191,7 @@ export default function Navbar() {
                   >
                     <span>{item.label}</span>
                     <span className="h-1.5 w-1.5 rounded-full bg-[#D71921]" />
-                  </a>
+                  </motion.a>
                 ))}
               </nav>
 

@@ -147,25 +147,35 @@ export default function Certifications() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {CERT_FILTERS.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onMouseEnter={playTick}
-                onClick={() => {
-                  playTabSwitch();
-                  setFilter(cat);
-                  setShowAllCerts(false);
-                }}
-                className={`border px-3 py-1.5 font-mono text-[11px] tracking-[0.16em] transition-colors ${
-                  filter === cat
-                    ? 'border-[#D71921] bg-[#D71921] text-[#F5F5F5]'
-                    : 'border-[#222222] bg-[#111111] text-[#888888] hover:border-[#F5F5F5] hover:text-[#F5F5F5]'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
+            {CERT_FILTERS.map((cat) => {
+              const active = filter === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onMouseEnter={playTick}
+                  onClick={() => {
+                    playTabSwitch();
+                    setFilter(cat);
+                    setShowAllCerts(false);
+                  }}
+                  className={`relative border px-3 py-1.5 font-mono text-[11px] tracking-[0.16em] transition-colors ${
+                    active
+                      ? 'border-[#D71921] text-[#F5F5F5]'
+                      : 'border-[#222222] bg-[#111111] text-[#888888] hover:border-[#F5F5F5] hover:text-[#F5F5F5]'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="cert-filter-pill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 bg-[#D71921]"
+                    />
+                  )}
+                  <span className="relative z-10">{cat}</span>
+                </button>
+              );
+            })}
           </div>
         </motion.div>
 
@@ -227,8 +237,8 @@ export default function Certifications() {
           </div>
 
           <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {visibleBadges.map((badge) => {
-              const CardWrapper = badge.verifyUrl ? 'a' : 'div';
+            {visibleBadges.map((badge, idx) => {
+              const MotionCard = badge.verifyUrl ? motion.a : motion.div;
               const linkProps = badge.verifyUrl
                 ? {
                     href: badge.verifyUrl,
@@ -237,9 +247,15 @@ export default function Certifications() {
                   }
                 : {};
               return (
-                <CardWrapper
+                <MotionCard
                   key={badge.id}
                   {...linkProps}
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{ duration: 0.35, delay: Math.min(idx * 0.04, 0.25) }}
+                  whileHover={{ y: -2 }}
+                  onMouseEnter={playTick}
                   className="group flex flex-col justify-between border border-[#222222] bg-[#0a0a0a] p-3.5 transition-colors hover:border-[#D71921] sm:p-4"
                 >
                   <div>
@@ -248,7 +264,7 @@ export default function Certifications() {
                         {badge.tier}
                       </span>
                       {badge.verifyUrl && (
-                        <ExternalLink className="h-3 w-3 shrink-0 text-[#888888] transition-colors group-hover:text-[#D71921]" />
+                        <ExternalLink className="h-3 w-3 shrink-0 text-[#888888] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#D71921]" />
                       )}
                     </div>
                     <h4 className="mt-1.5 font-sans text-sm font-medium leading-snug text-[#F5F5F5]">
@@ -258,7 +274,7 @@ export default function Certifications() {
                   <span className="mt-2.5 block font-mono text-[10px] tracking-[0.16em] text-[#888888]">
                     {badge.verifyUrl ? `VERIFY // ${badge.date}` : `EARNED // ${badge.date}`}
                   </span>
-                </CardWrapper>
+                </MotionCard>
               );
             })}
           </div>

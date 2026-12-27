@@ -99,21 +99,39 @@ function SpotlightCard({ project, index, onSelect }) {
         {/* Bottom Row: Stack Pills & Inspect Prompt */}
         <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
           <div className="flex flex-wrap gap-2">
-            {project.stack.map((tech) => (
-              <span
+            {project.stack.map((tech, techIdx) => (
+              <motion.span
                 key={tech}
-                className="border border-[#222222] bg-[#0a0a0a] px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-[#F5F5F5]"
+                initial={{ opacity: 0, y: 8 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.3, delay: 0.15 + techIdx * 0.04 }}
+                className="border border-[#222222] bg-[#0a0a0a] px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-[#F5F5F5] transition-colors group-hover:border-[#333333]"
               >
                 {tech}
-              </span>
+              </motion.span>
             ))}
           </div>
 
-          <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#888888] transition-colors group-hover:text-[#D71921]">
+          <span className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.16em] text-[#888888] transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-[#D71921]">
             INSPECT SPEC →
           </span>
         </div>
       </div>
+
+      {/* Subtle corner crosshair ticks */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-2 right-2 font-mono text-[10px] text-[#333333] opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#D71921] group-hover:opacity-100"
+      >
+        +
+      </span>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-2 left-2 font-mono text-[10px] text-[#333333] opacity-0 transition-all duration-300 group-hover:-translate-x-0.5 group-hover:translate-y-0.5 group-hover:text-[#D71921] group-hover:opacity-100"
+      >
+        +
+      </span>
     </motion.article>
   );
 }

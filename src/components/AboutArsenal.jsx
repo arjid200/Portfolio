@@ -223,15 +223,20 @@ export default function AboutArsenal() {
                 </div>
 
                 <div className="mt-5 grid grid-cols-2 gap-2.5">
-                  {category.items.map((item) => (
-                    <div
+                  {category.items.map((item, itemIdx) => (
+                    <motion.div
                       key={item}
+                      initial={{ opacity: 0, scale: 0.96 }}
+                      whileInView={{ opacity: 1, scale: 1 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{ duration: 0.28, delay: Math.min(itemIdx * 0.04, 0.24) }}
+                      whileHover={{ x: 3 }}
                       onMouseEnter={playTick}
-                      className="flex items-center gap-2 border border-[#222222] bg-[#0a0a0a] px-3 py-2.5 font-mono text-xs text-[#F5F5F5] transition-colors hover:border-[#D71921]"
+                      className="group/skill flex items-center gap-2 border border-[#222222] bg-[#0a0a0a] px-3 py-2.5 font-mono text-xs text-[#F5F5F5] transition-colors hover:border-[#D71921]"
                     >
-                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#D71921]" />
+                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#D71921] transition-transform duration-200 group-hover/skill:scale-150" />
                       <span className="truncate">{item}</span>
-                    </div>
+                    </motion.div>
                   ))}
                 </div>
               </motion.div>
