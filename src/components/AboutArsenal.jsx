@@ -1,8 +1,73 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Briefcase, Clapperboard, Cpu, Download, ExternalLink, FileCheck2, MapPin, X } from 'lucide-react';
+import { Briefcase, Clapperboard, Cpu, Download, ExternalLink, FileCheck2, MapPin, MoveHorizontal, X } from 'lucide-react';
 import { ARSENAL, CREATIVE_EDITS, EXPERIENCE, PROFILE } from '../data/content';
 import { playCardHover, playClick, playDownload, playModalClose, playModalOpen, playTick } from '../utils/sfx';
+
+function DaVinciGradeSlider() {
+  const [split, setSplit] = useState(50);
+
+  return (
+    <div className="mt-5 border border-[#222222] bg-[#0a0a0a] p-3">
+      <div className="mb-2.5 flex items-center justify-between font-mono text-[10px] tracking-[0.16em]">
+        <span className="text-[#888888]">DAVINCI RESOLVE // GRADE COMPARE</span>
+        <span className="text-[#D71921] tabular-nums">{split}%</span>
+      </div>
+
+      <div className="relative h-32 w-full overflow-hidden border border-[#222222] select-none">
+        {/* Graded Frame */}
+        <div
+          className="absolute inset-0 flex items-end justify-between p-2.5"
+          style={{
+            background:
+              'radial-gradient(circle at 28% 35%, #d71921 0%, #5c1317 42%, #0a0a0a 90%)',
+          }}
+        >
+          <span className="border border-[#222222] bg-[#0a0a0a]/85 px-2 py-0.5 font-mono text-[9px] tracking-[0.16em] text-[#888888]">
+            LOG C
+          </span>
+          <span className="border border-[#D71921] bg-[#D71921] px-2 py-0.5 font-mono text-[9px] font-semibold tracking-[0.16em] text-[#F5F5F5]">
+            GRADED
+          </span>
+        </div>
+
+        {/* Ungraded Log Frame */}
+        <div
+          className="absolute inset-0 flex items-end justify-start p-2.5"
+          style={{
+            clipPath: `inset(0 ${100 - split}% 0 0)`,
+            background:
+              'radial-gradient(circle at 28% 35%, #7a7a7a 0%, #444444 42%, #1c1c1c 90%)',
+          }}
+        >
+          <span className="border border-[#222222] bg-[#0a0a0a]/85 px-2 py-0.5 font-mono text-[9px] tracking-[0.16em] text-[#888888]">
+            LOG C
+          </span>
+        </div>
+
+        {/* Split Handle */}
+        <div
+          className="pointer-events-none absolute top-0 bottom-0 w-[1.5px] bg-[#D71921]"
+          style={{ left: `${split}%` }}
+        >
+          <div className="absolute top-1/2 left-1/2 flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center border border-[#D71921] bg-[#0a0a0a] text-[#F5F5F5]">
+            <MoveHorizontal className="h-3 w-3 text-[#D71921]" />
+          </div>
+        </div>
+
+        <input
+          type="range"
+          min={8}
+          max={92}
+          value={split}
+          aria-label="Compare Log C ungraded and DaVinci Resolve graded frame"
+          onChange={(e) => setSplit(Number(e.target.value))}
+          className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
+        />
+      </div>
+    </div>
+  );
+}
 
 export default function AboutArsenal() {
   const [activeInternshipCert, setActiveInternshipCert] = useState(null);
@@ -171,6 +236,8 @@ export default function AboutArsenal() {
                   <p className="mt-3 font-sans text-sm leading-relaxed text-[#888888]">
                     {edit.summary}
                   </p>
+
+                  {idx === 0 && <DaVinciGradeSlider />}
                 </div>
 
                 <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#222222] pt-4">

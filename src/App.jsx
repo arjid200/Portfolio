@@ -9,6 +9,8 @@ import Certifications from './components/Certifications';
 import AboutArsenal from './components/AboutArsenal';
 import ContactFooter from './components/ContactFooter';
 import NotFound from './components/NotFound';
+import CommandPalette from './components/CommandPalette';
+import CustomCursor from './components/CustomCursor';
 
 function isKnownRoute(pathname) {
   return pathname === '/' || pathname === '' || pathname === '/index.html';
@@ -16,6 +18,7 @@ function isKnownRoute(pathname) {
 
 export default function App() {
   const [pathname, setPathname] = useState(() => window.location.pathname);
+  const [commandOpen, setCommandOpen] = useState(false);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -23,6 +26,17 @@ export default function App() {
     damping: 30,
     restDelta: 0.001,
   });
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCommandOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   useEffect(() => {
     const onPopState = () => setPathname(window.location.pathname);
@@ -64,6 +78,8 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-[#F5F5F5]">
+      <CustomCursor />
+
       {/* Fixed Nothing Red Scroll Progress Bar */}
       <motion.div
         style={{ scaleX }}
@@ -71,7 +87,8 @@ export default function App() {
         className="fixed top-0 left-0 right-0 z-50 h-[2px] origin-left bg-[#D71921]"
       />
 
-      <Navbar />
+      <Navbar onOpenCommand={() => setCommandOpen(true)} />
+      <CommandPalette open={commandOpen} onClose={() => setCommandOpen(false)} />
 
       <main>
         <Hero />

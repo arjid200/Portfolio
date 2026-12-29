@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Menu, Volume2, VolumeX, X } from 'lucide-react';
+import { ArrowUpRight, Menu, Terminal, Volume2, VolumeX, X } from 'lucide-react';
 import { PROFILE } from '../data/content';
 import { isSfxEnabled, playClick, playDrawerToggle, playTick, subscribeSfx, toggleSfx } from '../utils/sfx';
 
@@ -11,7 +11,7 @@ const NAV_LINKS = [
   { label: '04 SIGNAL', href: '#signal', id: 'signal' },
 ];
 
-export default function Navbar() {
+export default function Navbar({ onOpenCommand }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [sfxOn, setSfxOn] = useState(() => isSfxEnabled());
   const [activeSection, setActiveSection] = useState('');
@@ -111,8 +111,22 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Right: SFX Toggle + Quick Signal CTA + Mobile Toggle */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        {/* Right: CMD+K + SFX Toggle + Quick Signal CTA + Mobile Toggle */}
+        <div className="flex items-center gap-2 sm:gap-2.5">
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.94 }}
+            onMouseEnter={playTick}
+            onClick={() => {
+              playClick();
+              onOpenCommand?.();
+            }}
+            aria-label="Open command palette"
+            className="hidden items-center gap-1.5 border border-[#222222] bg-[#111111] px-2.5 py-1.5 font-mono text-[10px] tracking-[0.14em] text-[#888888] transition-colors hover:border-[#D71921] hover:text-[#F5F5F5] sm:inline-flex sm:text-[11px]"
+          >
+            <Terminal className="h-3 w-3 text-[#D71921]" />
+            <span>CTRL+K</span>
+          </motion.button>
           <motion.button
             type="button"
             whileTap={{ scale: 0.94 }}
