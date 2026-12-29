@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { animate, stagger } from 'animejs';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDownRight, Download, Github, Terminal } from 'lucide-react';
@@ -6,9 +6,52 @@ import { PROFILE } from '../data/content';
 import MagneticButton from './MagneticButton';
 import { playDownload, playTick } from '../utils/sfx';
 
+const DECODE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/_';
+
+function useTextDecode(targetText, delayMs = 200) {
+  const [display, setDisplay] = useState(targetText);
+
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return undefined;
+
+    let frame = 0;
+    let intervalId;
+    const totalFrames = 14;
+
+    const timeoutId = setTimeout(() => {
+      intervalId = setInterval(() => {
+        frame += 1;
+        const progress = frame / totalFrames;
+        const next = targetText
+          .split('')
+          .map((ch, idx) => {
+            if (ch === ' ') return ' ';
+            if (idx / targetText.length < progress) return ch;
+            return DECODE_CHARS[Math.floor(Math.random() * DECODE_CHARS.length)];
+          })
+          .join('');
+        setDisplay(next);
+        if (frame >= totalFrames) {
+          setDisplay(targetText);
+          clearInterval(intervalId);
+        }
+      }, 32);
+    }, delayMs);
+
+    return () => {
+      clearTimeout(timeoutId);
+      if (intervalId) clearInterval(intervalId);
+    };
+  }, [targetText, delayMs]);
+
+  return display;
+}
+
 export default function Hero() {
   const heroRef = useRef(null);
   const canvasRef = useRef(null);
+  const decodedRole = useTextDecode(PROFILE.role.toUpperCase(), 260);
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -205,6 +248,11 @@ export default function Hero() {
         style={{ y: heroY, opacity: heroOpacity }}
         className="relative z-10 mx-auto w-full max-w-7xl px-4 py-20 sm:px-8 lg:py-28"
       >
+        {/* Viewfinder Crop Marks */}
+        <span aria-hidden="true" className="pointer-events-none absolute top-10 left-4 hidden h-4 w-4 border-t border-l border-[#D71921]/70 sm:left-8 lg:block" />
+        <span aria-hidden="true" className="pointer-events-none absolute top-10 right-4 hidden h-4 w-4 border-t border-r border-[#333333] sm:right-8 lg:block" />
+        <span aria-hidden="true" className="pointer-events-none absolute bottom-10 left-4 hidden h-4 w-4 border-b border-l border-[#333333] sm:left-8 lg:block" />
+        <span aria-hidden="true" className="pointer-events-none absolute bottom-10 right-4 hidden h-4 w-4 border-b border-r border-[#D71921]/70 sm:right-8 lg:block" />
         {/* Top Telemetry Bar */}
         <div className="hero-reveal-block mb-10 flex flex-wrap items-center justify-between gap-4 border border-[#222222] bg-[#111111]/90 px-4 py-2.5 opacity-0">
           <div className="flex items-center gap-3 font-mono text-xs tracking-[0.14em] text-[#F5F5F5]">
@@ -273,8 +321,8 @@ export default function Hero() {
           {/* Right: Technical Bio & Magnetic CTAs */}
           <div className="hero-reveal-block flex flex-col justify-between gap-8 opacity-0 lg:col-span-4">
             <div className="border-l border-[#222222] pl-5">
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#D71921]">
-                {PROFILE.role}
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#D71921] tabular-nums">
+                {decodedRole}
               </p>
               <p className="mt-3 font-sans text-base leading-relaxed text-[#888888]">
                 {PROFILE.headline} Building full-stack tools, interactive telemetry, and cinema-grade edits from Kochi, India.

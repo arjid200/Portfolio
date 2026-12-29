@@ -41,8 +41,8 @@ function SpotlightCard({ project, index, onSelect }) {
           onSelect(project);
         }
       }}
-      className={`group relative cursor-pointer overflow-hidden border border-[#222222] bg-[#111111] p-6 transition-colors duration-300 hover:border-[#D71921]/70 sm:p-8 ${
-        project.featured ? 'lg:col-span-2' : 'lg:col-span-1'
+      className={`group relative cursor-pointer overflow-hidden border border-[#222222] p-6 transition-[border-color,background-color] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-[#D71921]/70 sm:p-8 ${
+        project.featured ? 'bg-[#141414] lg:col-span-2' : 'bg-[#0e0e0e] lg:col-span-1'
       }`}
     >
       {/* Mouse-tracking radial spotlight glow */}
@@ -63,7 +63,14 @@ function SpotlightCard({ project, index, onSelect }) {
               <span className="text-[#D71921]">[{project.index}]</span>
               <span className="text-[#888888]">{project.category}</span>
             </div>
-            <div className="flex items-center gap-2 font-mono text-xs text-[#888888]">
+            <div className="flex items-center gap-3 font-mono text-xs text-[#888888]">
+              <span
+                className={`hidden font-mono text-[10px] tracking-[0.14em] transition-opacity duration-200 lg:inline-block ${
+                  isHovered ? 'text-[#D71921] opacity-100' : 'opacity-0'
+                }`}
+              >
+                X:{Math.round(coords.x)} Y:{Math.round(coords.y)}
+              </span>
               <span>{project.year}</span>
               <ArrowUpRight className="h-4 w-4 text-[#888888] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#D71921]" />
             </div>

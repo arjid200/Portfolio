@@ -37,7 +37,18 @@ export default function Navbar({ onOpenCommand }) {
     );
 
     sections.forEach((sec) => observer.observe(sec));
-    return () => observer.disconnect();
+
+    const onScroll = () => {
+      if (window.scrollY < 160) {
+        setActiveSection('');
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', onScroll);
+    };
   }, []);
 
   const handleScrollTo = (e, href) => {
@@ -104,7 +115,7 @@ export default function Navbar({ onOpenCommand }) {
                     className="absolute -bottom-0.5 left-0 right-0 h-[1.5px] bg-[#D71921]"
                   />
                 ) : (
-                  <span className="absolute -bottom-0.5 left-0 h-[1px] w-0 bg-[#D71921] transition-all duration-300 group-hover:w-full" />
+                  <span className="absolute -bottom-0.5 left-0 h-[1px] w-0 bg-[#D71921] transition-[width] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:w-full" />
                 )}
               </a>
             );

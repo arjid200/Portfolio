@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import Lenis from 'lenis';
-import { motion, useScroll, useSpring } from 'framer-motion';
+import { motion, MotionConfig, useScroll, useSpring } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Marquee from './components/Marquee';
@@ -73,32 +73,38 @@ export default function App() {
   }, [pathname]);
 
   if (!isKnownRoute(pathname)) {
-    return <NotFound />;
+    return (
+      <MotionConfig reducedMotion="user">
+        <NotFound />
+      </MotionConfig>
+    );
   }
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-[#F5F5F5]">
-      <CustomCursor />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-[#0a0a0a] text-[#F5F5F5]">
+        <CustomCursor />
 
-      {/* Fixed Nothing Red Scroll Progress Bar */}
-      <motion.div
-        style={{ scaleX }}
-        aria-hidden="true"
-        className="fixed top-0 left-0 right-0 z-50 h-[2px] origin-left bg-[#D71921]"
-      />
+        {/* Fixed Nothing Red Scroll Progress Bar */}
+        <motion.div
+          style={{ scaleX }}
+          aria-hidden="true"
+          className="fixed top-0 left-0 right-0 z-50 h-[2px] origin-left bg-[#D71921]"
+        />
 
-      <Navbar onOpenCommand={() => setCommandOpen(true)} />
-      <CommandPalette open={commandOpen} onClose={() => setCommandOpen(false)} />
+        <Navbar onOpenCommand={() => setCommandOpen(true)} />
+        <CommandPalette open={commandOpen} onClose={() => setCommandOpen(false)} />
 
-      <main>
-        <Hero />
-        <Marquee />
-        <Projects />
-        <Certifications />
-        <AboutArsenal />
-      </main>
+        <main>
+          <Hero />
+          <Marquee />
+          <Projects />
+          <Certifications />
+          <AboutArsenal />
+        </main>
 
-      <ContactFooter />
-    </div>
+        <ContactFooter />
+      </div>
+    </MotionConfig>
   );
 }

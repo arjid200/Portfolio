@@ -171,6 +171,41 @@ export default function AboutArsenal() {
                   <p className="mt-3 font-sans text-sm leading-relaxed text-[#888888]">
                     {edit.summary}
                   </p>
+
+                  {/* Minimalist DaVinci NLE Timeline Strip */}
+                  <div
+                    aria-hidden="true"
+                    className="mt-5 border border-[#222222] bg-[#0a0a0a] p-3 font-mono text-[10px] tracking-[0.14em]"
+                  >
+                    <div className="mb-2 flex items-center justify-between border-b border-[#222222] pb-1.5 text-[#555555]">
+                      <span>00:00:00:00</span>
+                      <span className="text-[#D71921]">24.00 FPS // REC.709</span>
+                      <span>00:02:48:12</span>
+                    </div>
+                    <div className="space-y-1.5">
+                      <div className="flex items-center gap-2">
+                        <span className="w-8 shrink-0 text-[#888888]">V2</span>
+                        <div className="h-2.5 flex-1 bg-[#161616]">
+                          <div className="h-full w-3/5 bg-[#D71921]/75 transition-[width] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:w-4/5" />
+                        </div>
+                        <span className="hidden w-16 text-right text-[#555555] sm:inline">GRADE</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <span className="w-8 shrink-0 text-[#888888]">V1</span>
+                        <div className="h-2.5 flex-1 bg-[#161616]">
+                          <div className="h-full w-4/5 bg-[#F5F5F5]/25 transition-[width] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:w-[92%]" />
+                        </div>
+                        <span className="hidden w-16 text-right text-[#555555] sm:inline">CUTS</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <span className="w-8 shrink-0 text-[#888888]">A1</span>
+                        <div className="h-2.5 flex-1 bg-[#161616]">
+                          <div className="h-full w-11/12 bg-[#888888]/30 transition-[width] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:w-full" />
+                        </div>
+                        <span className="hidden w-16 text-right text-[#555555] sm:inline">SYNC</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
 
                 <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#222222] pt-4">
@@ -222,7 +257,7 @@ export default function AboutArsenal() {
                   <Cpu className="h-4 w-4 text-[#D71921]" />
                 </div>
 
-                <div className="mt-5 grid grid-cols-2 gap-2.5">
+                <div className="mt-5 grid grid-cols-2 gap-2.5 md:grid-cols-1 xl:grid-cols-2">
                   {category.items.map((item, itemIdx) => (
                     <motion.div
                       key={item}
@@ -235,7 +270,7 @@ export default function AboutArsenal() {
                       className="group/skill flex items-center gap-2 border border-[#222222] bg-[#0a0a0a] px-3 py-2.5 font-mono text-xs text-[#F5F5F5] transition-colors hover:border-[#D71921]"
                     >
                       <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#D71921] transition-transform duration-200 group-hover/skill:scale-150" />
-                      <span className="truncate">{item}</span>
+                      <span>{item}</span>
                     </motion.div>
                   ))}
                 </div>
