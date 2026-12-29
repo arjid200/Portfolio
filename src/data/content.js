@@ -377,25 +377,8 @@ export const CLOUD_BADGES = [
  */
 export const CREATIVE_EDITS = [
   {
-    id: 'casa-2023',
-    index: 'EDIT // 01',
-    title: 'CASA: A Sweet Heaven (2023)',
-    role: 'Editor & Colorist',
-    tool: 'DaVinci Resolve',
-    summary:
-      'Short film edited and color-graded in DaVinci Resolve (cataloged on YouTube, IMDb & Letterboxd). Crafted pacing, narrative rhythm, and final color grade.',
-    tags: ['Short Film', 'Color Grading', 'YouTube', 'IMDb', 'Letterboxd'],
-    linkUrl: 'https://youtu.be/5E8lsQvd3WM',
-    links: [
-      { label: 'Watch on YouTube', url: 'https://youtu.be/5E8lsQvd3WM' },
-      { label: 'IMDb', url: 'https://www.imdb.com/title/tt26887543/' },
-      { label: 'Letterboxd', url: 'https://letterboxd.com/film/casa-a-sweet-heaven/' },
-    ],
-    thumbnailUrl: null, // Optional: add film still URL here
-  },
-  {
     id: 'youtube-edits',
-    index: 'EDIT // 02',
+    index: 'EDIT // 01',
     title: 'Visual Edits & Motion Reels',
     role: 'Freelance Video Editor',
     tool: 'DaVinci Resolve // Fusion',
