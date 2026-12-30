@@ -114,8 +114,10 @@ export default function Hero() {
     let width = 0;
     let height = 0;
     const mouse = { x: -9999, y: -9999, active: false };
+    const ripples = [];
     const spacing = 28;
     const influenceRadius = 150;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -141,8 +143,20 @@ export default function Hero() {
       mouse.active = false;
     };
 
+    const handleClick = (e) => {
+      if (reducedMotion) return;
+      const rect = container.getBoundingClientRect();
+      ripples.push({
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top,
+        start: performance.now(),
+      });
+      if (ripples.length > 5) ripples.shift();
+    };
+
     container.addEventListener('mousemove', handleMouseMove);
     container.addEventListener('mouseleave', handleMouseLeave);
+    container.addEventListener('click', handleClick);
 
     let isVisible = true;
     const observer = new IntersectionObserver(
@@ -155,6 +169,14 @@ export default function Hero() {
 
     const render = () => {
       if (isVisible) {
+        const now = performance.now();
+        // Prune finished shockwaves (> 900ms)
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          if (now - ripples[i].start > 900) {
+            ripples.splice(i, 1);
+          }
+        }
+
         ctx.clearRect(0, 0, width, height);
 
         const cols = Math.ceil(width / spacing) + 1;
@@ -178,12 +200,33 @@ export default function Hero() {
 
               if (dist < influenceRadius) {
                 const force = 1 - dist / influenceRadius;
-                // Subtle attraction/shift toward cursor
                 drawX += dx * force * 0.14;
                 drawY += dy * force * 0.14;
                 alpha = 0.09 + force * 0.55;
                 radius = 1.1 + force * 1.4;
                 if (dist < 42 && (r + c) % 5 === 0) {
+                  isRed = true;
+                }
+              }
+            }
+
+            // Radial click shockwave
+            for (let k = 0; k < ripples.length; k++) {
+              const rip = ripples[k];
+              const age = now - rip.start;
+              const waveRadius = (age / 1000) * 560;
+              const rdx = baseX - rip.x;
+              const rdy = baseY - rip.y;
+              const rDist = Math.hypot(rdx, rdy);
+              const band = Math.abs(rDist - waveRadius);
+              if (band < 46 && rDist > 1) {
+                const fade = 1 - age / 900;
+                const intensity = (1 - band / 46) * fade;
+                drawX += (rdx / rDist) * intensity * 7;
+                drawY += (rdy / rDist) * intensity * 7;
+                alpha = Math.max(alpha, 0.12 + intensity * 0.8);
+                radius = Math.max(radius, 1.1 + intensity * 1.9);
+                if (intensity > 0.22) {
                   isRed = true;
                 }
               }
@@ -210,6 +253,7 @@ export default function Hero() {
       window.removeEventListener('resize', resize);
       container.removeEventListener('mousemove', handleMouseMove);
       container.removeEventListener('mouseleave', handleMouseLeave);
+      container.removeEventListener('click', handleClick);
     };
   }, []);
 

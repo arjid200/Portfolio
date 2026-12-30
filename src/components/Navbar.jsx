@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Menu, Terminal, Volume2, VolumeX, X } from 'lucide-react';
 import { PROFILE } from '../data/content';
-import { isSfxEnabled, playClick, playDrawerToggle, playTick, subscribeSfx, toggleSfx } from '../utils/sfx';
+import { isSfxEnabled, playClick, playDrawerToggle, playTick, subscribeSfx, subscribeSfxActivity, toggleSfx } from '../utils/sfx';
 import RollText from './RollText';
 
 const NAV_LINKS = [
@@ -15,10 +15,24 @@ const NAV_LINKS = [
 export default function Navbar({ onOpenCommand }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [sfxOn, setSfxOn] = useState(() => isSfxEnabled());
+  const [sfxActive, setSfxActive] = useState(false);
   const [activeSection, setActiveSection] = useState('');
 
   useEffect(() => {
     return subscribeSfx(setSfxOn);
+  }, []);
+
+  useEffect(() => {
+    let timeoutId;
+    const unsub = subscribeSfxActivity(() => {
+      setSfxActive(true);
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => setSfxActive(false), 240);
+    });
+    return () => {
+      clearTimeout(timeoutId);
+      unsub();
+    };
   }, []);
 
   // Scroll-spy for sliding active section indicator
@@ -66,6 +80,12 @@ export default function Navbar({ onOpenCommand }) {
       } else {
         const y = target.getBoundingClientRect().top + window.scrollY - 56;
         window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+
+      if (href !== '#top') {
+        target.classList.remove('section-lock-flash');
+        void target.offsetWidth;
+        target.classList.add('section-lock-flash');
       }
     }, 60);
   };
@@ -157,6 +177,22 @@ export default function Navbar({ onOpenCommand }) {
               <VolumeX className="h-3.5 w-3.5" />
             )}
             <span>SFX: {sfxOn ? 'ON' : 'OFF'}</span>
+            {sfxOn && (
+              <span aria-hidden="true" className="ml-0.5 flex h-3 items-end gap-[2px]">
+                {[0.45, 0.9, 0.65, 1, 0.55].map((h, i) => (
+                  <span
+                    key={i}
+                    style={{
+                      height: sfxActive ? `${Math.round(h * 11)}px` : '3px',
+                      transitionDelay: `${i * 20}ms`,
+                    }}
+                    className={`w-[2px] transition-[height,background-color] duration-150 ${
+                      sfxActive ? 'bg-[#D71921]' : 'bg-[#888888]'
+                    }`}
+                  />
+                ))}
+              </span>
+            )}
           </motion.button>
 
           <motion.a

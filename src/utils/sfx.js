@@ -9,6 +9,7 @@ const SFX_STORAGE_KEY = 'arjid_sfx_enabled';
 let audioCtx = null;
 let sfxEnabled = false;
 const listeners = new Set();
+const activityListeners = new Set();
 
 try {
   sfxEnabled = localStorage.getItem(SFX_STORAGE_KEY) === 'true';
@@ -37,6 +38,15 @@ export function isSfxEnabled() {
 export function subscribeSfx(cb) {
   listeners.add(cb);
   return () => listeners.delete(cb);
+}
+
+export function subscribeSfxActivity(cb) {
+  activityListeners.add(cb);
+  return () => activityListeners.delete(cb);
+}
+
+function emitSfxActivity() {
+  activityListeners.forEach((cb) => cb());
 }
 
 export function toggleSfx() {
@@ -73,6 +83,7 @@ function tone(ctx, { type = 'sine', freqStart, freqEnd, startOffset = 0, duratio
   gain.connect(ctx.destination);
   osc.start(start);
   osc.stop(start + duration + 0.01);
+  emitSfxActivity();
 }
 
 /** 1. Futuristic 3-step boot chirp when turning SFX ON */

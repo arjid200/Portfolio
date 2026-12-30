@@ -18,6 +18,9 @@ export default function CommandPalette({ open, onClose }) {
       const y = el.getBoundingClientRect().top + window.scrollY - 56;
       window.scrollTo({ top: y, behavior: 'smooth' });
     }
+    el.classList.remove('section-lock-flash');
+    void el.offsetWidth;
+    el.classList.add('section-lock-flash');
   };
 
   const commands = useMemo(
