@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Briefcase, Clapperboard, Cpu, Download, ExternalLink, FileCheck2, MapPin, X } from 'lucide-react';
 import { ARSENAL, CREATIVE_EDITS, EXPERIENCE, PROFILE } from '../data/content';
@@ -6,6 +6,18 @@ import { playCardHover, playClick, playDownload, playModalClose, playModalOpen, 
 
 export default function AboutArsenal() {
   const [activeInternshipCert, setActiveInternshipCert] = useState(null);
+
+  useEffect(() => {
+    if (!activeInternshipCert) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        playModalClose();
+        setActiveInternshipCert(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeInternshipCert]);
 
   return (
     <section id="arsenal" className="scroll-mt-16 border-b border-[#222222] py-20 sm:py-28">

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, ExternalLink, Github, X } from 'lucide-react';
 import { PROJECTS } from '../data/content';
@@ -145,6 +145,18 @@ function SpotlightCard({ project, index, onSelect }) {
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
+
+  useEffect(() => {
+    if (!selectedProject) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        playModalClose();
+        setSelectedProject(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedProject]);
 
   return (
     <section id="work" className="scroll-mt-16 border-b border-[#222222] py-20 sm:py-28">

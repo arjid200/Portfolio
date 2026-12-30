@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { Award, ChevronDown, ChevronUp, Cloud, ExternalLink, ShieldCheck, X } from 'lucide-react';
 import { CERTIFICATIONS, CLOUD_BADGES } from '../data/content';
@@ -115,6 +115,18 @@ export default function Certifications() {
   const [filter, setFilter] = useState('ALL');
   const [showAllCerts, setShowAllCerts] = useState(false);
   const [showAllBadges, setShowAllBadges] = useState(false);
+
+  useEffect(() => {
+    if (!activeCert) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        playModalClose();
+        setActiveCert(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeCert]);
 
   const filteredCerts =
     filter === 'ALL'

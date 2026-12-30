@@ -34,6 +34,15 @@
   code, pre, .font-mono {
     font-family: "JetBrains Mono", monospace;
   }
+
+  a:focus-visible,
+  button:focus-visible,
+  [role="button"]:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #D71921;
+    outline-offset: 2px;
+  }
 }
 
 /* Custom Nothing-OS style scrollbar */

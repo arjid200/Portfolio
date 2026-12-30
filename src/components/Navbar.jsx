@@ -178,7 +178,7 @@ export default function Navbar({ onOpenCommand }) {
             }}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex touch-manipulation items-center justify-center border border-[#222222] bg-[#111111] p-2 text-[#F5F5F5] transition-colors hover:border-[#D71921] md:hidden"
+            className="inline-flex h-10 w-10 touch-manipulation items-center justify-center border border-[#222222] bg-[#111111] text-[#F5F5F5] transition-colors hover:border-[#D71921] md:hidden"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
