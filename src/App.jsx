@@ -12,6 +12,7 @@ const AboutArsenal = lazy(() => import('./components/AboutArsenal'));
 const ContactFooter = lazy(() => import('./components/ContactFooter'));
 const CommandPalette = lazy(() => import('./components/CommandPalette'));
 const NotFound = lazy(() => import('./components/NotFound'));
+const PeekCat = lazy(() => import('./components/PeekCat'));
 
 function isKnownRoute(pathname) {
   return pathname === '/' || pathname === '' || pathname === '/index.html';
@@ -125,6 +126,7 @@ export default function App() {
 
         <Suspense fallback={null}>
           <ContactFooter />
+          <PeekCat />
         </Suspense>
       </div>
     </MotionConfig>

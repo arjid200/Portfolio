@@ -212,3 +212,12 @@ export function playRipple() {
   tone(ctx, { type: 'sine', freqStart: 185, freqEnd: 62, startOffset: 0, duration: 0.18, gainPeak: 0.055 });
   tone(ctx, { type: 'triangle', freqStart: 920, freqEnd: 1420, startOffset: 0.02, duration: 0.14, gainPeak: 0.022 });
 }
+
+/** 14. Cute two-note chirp when PeekCat pops in */
+export function playCatHi() {
+  if (!sfxEnabled) return;
+  const ctx = getContext();
+  if (!ctx) return;
+  tone(ctx, { type: 'sine', freqStart: 780, freqEnd: 1040, startOffset: 0, duration: 0.06, gainPeak: 0.03 });
+  tone(ctx, { type: 'sine', freqStart: 1040, freqEnd: 1320, startOffset: 0.07, duration: 0.08, gainPeak: 0.03 });
+}
