@@ -9,6 +9,7 @@ const CERT_FILTERS = ['ALL', 'HACKATHON', 'CYBERSECURITY', 'AI & TECH'];
 
 function TiltCredentialCard({ cert, index, onSelect }) {
   const cardRef = useRef(null);
+  const [sheen, setSheen] = useState({ x: 50, y: 50, active: false });
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
@@ -23,11 +24,17 @@ function TiltCredentialCard({ cert, index, onSelect }) {
     const yPct = (e.clientY - rect.top) / rect.height - 0.5;
     mouseX.set(xPct);
     mouseY.set(yPct);
+    setSheen({
+      x: Math.round(((e.clientX - rect.left) / rect.width) * 100),
+      y: Math.round(((e.clientY - rect.top) / rect.height) * 100),
+      active: true,
+    });
   };
 
   const handleMouseLeave = () => {
     mouseX.set(0);
     mouseY.set(0);
+    setSheen((prev) => ({ ...prev, active: false }));
   };
 
   return (
@@ -58,8 +65,17 @@ function TiltCredentialCard({ cert, index, onSelect }) {
             onSelect(cert);
           }
         }}
-        className="group relative flex h-full cursor-pointer flex-col justify-between border border-[#222222] bg-[#111111] transition-colors duration-300 hover:border-[#D71921]"
+        className="group relative flex h-full cursor-pointer flex-col justify-between overflow-hidden border border-[#222222] bg-[#111111] transition-colors duration-300 hover:border-[#D71921]"
       >
+        {/* Holographic Specular Foil Sheen */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+          style={{
+            opacity: sheen.active ? 1 : 0,
+            background: `radial-gradient(360px circle at ${sheen.x}% ${sheen.y}%, rgba(255, 255, 255, 0.08), rgba(215, 25, 33, 0.06) 35%, transparent 72%)`,
+          }}
+        />
         {/* Top Ticket Section */}
         <div className="p-4 sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-2">

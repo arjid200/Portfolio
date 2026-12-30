@@ -203,3 +203,12 @@ export function playSuccess() {
   tone(ctx, { type: 'sine', freqStart: 880, freqEnd: 880, startOffset: 0.06, duration: 0.1, gainPeak: 0.04 });
   tone(ctx, { type: 'triangle', freqStart: 1174.66, freqEnd: 1174.66, startOffset: 0.12, duration: 0.12, gainPeak: 0.03 });
 }
+
+/** 13. Sonar sub-drop + harmonic ping for Hero dot-matrix click shockwave */
+export function playRipple() {
+  if (!sfxEnabled) return;
+  const ctx = getContext();
+  if (!ctx) return;
+  tone(ctx, { type: 'sine', freqStart: 185, freqEnd: 62, startOffset: 0, duration: 0.18, gainPeak: 0.055 });
+  tone(ctx, { type: 'triangle', freqStart: 920, freqEnd: 1420, startOffset: 0.02, duration: 0.14, gainPeak: 0.022 });
+}

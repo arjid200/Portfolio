@@ -5,7 +5,7 @@ import { ArrowDownRight, Download, Github, Terminal } from 'lucide-react';
 import { PROFILE } from '../data/content';
 import MagneticButton from './MagneticButton';
 import RollText from './RollText';
-import { playDownload, playTick } from '../utils/sfx';
+import { playDownload, playRipple, playTick } from '../utils/sfx';
 
 const DECODE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/_';
 
@@ -144,6 +144,8 @@ export default function Hero() {
     };
 
     const handleClick = (e) => {
+      if (e.target?.closest?.('a, button')) return;
+      playRipple();
       if (reducedMotion) return;
       const rect = container.getBoundingClientRect();
       ripples.push({
