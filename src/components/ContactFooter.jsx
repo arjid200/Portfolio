@@ -3,6 +3,8 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Check, Copy, Mail, Send } from 'lucide-react';
 import { PROFILE } from '../data/content';
 import MagneticButton from './MagneticButton';
+import RollText from './RollText';
+import { HairlineRule, MaskedHeading } from './RevealText';
 import { playCardHover, playClick, playInputFocus, playSuccess, playTabSwitch, playTick, playTransmit } from '../utils/sfx';
 
 const INQUIRY_TYPES = ['WEB BUILD', 'VIDEO EDIT', 'COLLAB'];
@@ -125,23 +127,17 @@ export default function ContactFooter() {
     <footer id="signal" className="scroll-mt-16 relative bg-[#0a0a0a] py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5 }}
-          className="border-b border-[#222222] pb-10"
-        >
+        <div className="pb-10">
           <span className="font-mono text-xs tracking-[0.2em] text-[#D71921]">
             04 // SIGNAL
           </span>
 
           <div className="mt-4 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div>
-              <h2 className="font-display text-4xl font-bold tracking-tight text-[#F5F5F5] sm:text-6xl">
+              <MaskedHeading className="font-display text-4xl font-bold tracking-tight text-[#F5F5F5] sm:text-6xl">
                 Let&apos;s build something
                 <span className="text-[#D71921]"> sharp.</span>
-              </h2>
+              </MaskedHeading>
               <p className="mt-4 max-w-lg font-sans text-base text-[#888888]">
                 Open to software builds, hackathon collaborations, and freelance post-production / DaVinci Resolve projects.
               </p>
@@ -151,23 +147,27 @@ export default function ContactFooter() {
               <MagneticButton
                 onClick={handleCopyEmail}
                 muteDefaultClick
-                className="gap-2.5 border border-[#D71921] bg-[#D71921] px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#F5F5F5] hover:bg-transparent"
+                className="group gap-2.5 border border-[#D71921] bg-[#D71921] px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#F5F5F5] hover:bg-transparent"
               >
                 {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-                <span>{copied ? 'EMAIL COPIED' : 'COPY EMAIL'}</span>
+                <RollText accentColor="text-[#F5F5F5]">
+                  {copied ? 'EMAIL COPIED' : 'COPY EMAIL'}
+                </RollText>
               </MagneticButton>
 
               <MagneticButton
                 as="a"
                 href={`mailto:${PROFILE.email}`}
-                className="gap-2.5 border border-[#222222] bg-[#111111] px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#F5F5F5] hover:border-[#F5F5F5]"
+                data-cursor="MAIL ↗"
+                className="group gap-2.5 border border-[#222222] bg-[#111111] px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#F5F5F5] hover:border-[#F5F5F5]"
               >
                 <Mail className="h-4 w-4" />
-                <span>{PROFILE.email}</span>
+                <RollText accentColor="text-[#F5F5F5]">{PROFILE.email}</RollText>
               </MagneticButton>
             </div>
           </div>
-        </motion.div>
+        </div>
+        <HairlineRule />
 
         {/* Direct Transmission Contact Form + Telemetry Info */}
         <motion.div
@@ -361,6 +361,7 @@ export default function ContactFooter() {
               transition={{ duration: 0.4, delay: idx * 0.06 }}
               onMouseEnter={playCardHover}
               onClick={playClick}
+              data-cursor="OPEN ↗"
               className="group relative flex items-center justify-between border border-[#222222] bg-[#111111] p-5 transition-colors hover:border-[#D71921]"
             >
               <div>

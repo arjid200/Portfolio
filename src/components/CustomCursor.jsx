@@ -4,6 +4,7 @@ import { motion, useMotionValue, useSpring } from 'framer-motion';
 export default function CustomCursor() {
   const [enabled, setEnabled] = useState(false);
   const [hovering, setHovering] = useState(false);
+  const [cursorLabel, setCursorLabel] = useState('');
   const [visible, setVisible] = useState(false);
 
   const mouseX = useMotionValue(-100);
@@ -25,6 +26,14 @@ export default function CustomCursor() {
       if (!visible) setVisible(true);
 
       const target = e.target;
+      const labeledEl = target?.closest?.('[data-cursor]');
+      if (labeledEl) {
+        setCursorLabel(labeledEl.getAttribute('data-cursor') || '');
+        setHovering(true);
+        return;
+      }
+
+      setCursorLabel('');
       const interactive = target?.closest?.('a, button, [role="button"], input, textarea');
       setHovering(Boolean(interactive));
     };
@@ -44,29 +53,40 @@ export default function CustomCursor() {
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[60] hidden md:block">
-      {/* Precision inner dot */}
-      <motion.div
-        style={{ x: mouseX, y: mouseY }}
-        className="fixed top-0 left-0 -translate-x-1/2 -translate-y-1/2"
-      >
-        <div
-          className={`h-1.5 w-1.5 rounded-full transition-colors duration-150 ${
-            hovering ? 'bg-[#D71921]' : 'bg-[#F5F5F5]'
-          }`}
-        />
-      </motion.div>
+      {/* Precision inner dot (hidden when contextual label is active) */}
+      {!cursorLabel && (
+        <motion.div
+          style={{ x: mouseX, y: mouseY }}
+          className="fixed top-0 left-0 -translate-x-1/2 -translate-y-1/2"
+        >
+          <div
+            className={`h-1.5 w-1.5 rounded-full transition-colors duration-150 ${
+              hovering ? 'bg-[#D71921]' : 'bg-[#F5F5F5]'
+            }`}
+          />
+        </motion.div>
+      )}
 
-      {/* Outer crosshair reticle */}
+      {/* Outer crosshair reticle / contextual badge */}
       <motion.div
         style={{ x: ringX, y: ringY }}
         animate={{
-          width: hovering ? 34 : 22,
-          height: hovering ? 34 : 22,
-          borderColor: hovering ? 'rgba(215, 25, 33, 0.85)' : 'rgba(245, 245, 245, 0.3)',
+          width: cursorLabel ? 'auto' : hovering ? 34 : 22,
+          height: cursorLabel ? 'auto' : hovering ? 34 : 22,
+          borderColor: cursorLabel || hovering ? 'rgba(215, 25, 33, 0.9)' : 'rgba(245, 245, 245, 0.3)',
+          backgroundColor: cursorLabel ? 'rgba(10, 10, 10, 0.92)' : 'rgba(10, 10, 10, 0)',
         }}
         transition={{ duration: 0.16 }}
-        className="fixed top-0 left-0 -translate-x-1/2 -translate-y-1/2 border"
-      />
+        className={`fixed top-0 left-0 -translate-x-1/2 -translate-y-1/2 border ${
+          cursorLabel ? 'px-2.5 py-1' : ''
+        }`}
+      >
+        {cursorLabel && (
+          <span className="block whitespace-nowrap font-mono text-[10px] font-semibold tracking-[0.16em] text-[#F5F5F5]">
+            [{cursorLabel}]
+          </span>
+        )}
+      </motion.div>
     </div>
   );
 }

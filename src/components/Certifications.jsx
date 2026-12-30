@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from
 import { Award, ChevronDown, ChevronUp, Cloud, ExternalLink, ShieldCheck, X } from 'lucide-react';
 import { CERTIFICATIONS, CLOUD_BADGES } from '../data/content';
 import { playCardHover, playClick, playModalClose, playModalOpen, playTabSwitch, playTick } from '../utils/sfx';
+import { HairlineRule, MaskedHeading } from './RevealText';
 
 const CERT_FILTERS = ['ALL', 'HACKATHON', 'CYBERSECURITY', 'AI & TECH'];
 
@@ -50,6 +51,7 @@ function TiltCredentialCard({ cert, index, onSelect }) {
         }}
         role="button"
         tabIndex={0}
+        data-cursor="VERIFY"
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
@@ -142,54 +144,51 @@ export default function Certifications() {
     <section id="certifications" className="scroll-mt-16 border-b border-[#222222] py-16 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         {/* Section Header + Category Filter */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5 }}
-          className="mb-8 flex flex-col justify-between gap-5 border-b border-[#222222] pb-6 sm:mb-10 lg:flex-row lg:items-end"
-        >
-          <div>
-            <span className="font-mono text-xs tracking-[0.2em] text-[#D71921]">
-              02 // CERTIFICATIONS
-            </span>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F5F5F5] sm:text-5xl">
-              Credential Vault
-            </h2>
-          </div>
+        <div className="mb-8 sm:mb-10">
+          <div className="flex flex-col justify-between gap-6 pb-6 lg:flex-row lg:items-end">
+            <div>
+              <span className="font-mono text-xs tracking-[0.2em] text-[#D71921]">
+                02 // CERTIFICATIONS
+              </span>
+              <MaskedHeading className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F5F5F5] sm:text-5xl">
+                Credential Vault
+              </MaskedHeading>
+            </div>
 
-          <div className="flex flex-wrap gap-2">
-            {CERT_FILTERS.map((cat) => {
-              const active = filter === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  onMouseEnter={playTick}
-                  onClick={() => {
-                    playTabSwitch();
-                    setFilter(cat);
-                    setShowAllCerts(false);
-                  }}
-                  className={`relative border px-3 py-1.5 font-mono text-[11px] tracking-[0.16em] transition-colors ${
-                    active
-                      ? 'border-[#D71921] text-[#F5F5F5]'
-                      : 'border-[#222222] bg-[#111111] text-[#888888] hover:border-[#F5F5F5] hover:text-[#F5F5F5]'
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="cert-filter-pill"
-                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 bg-[#D71921]"
-                    />
-                  )}
-                  <span className="relative z-10">{cat}</span>
-                </button>
-              );
-            })}
+            <div className="flex flex-wrap gap-2">
+              {CERT_FILTERS.map((cat) => {
+                const active = filter === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onMouseEnter={playTick}
+                    onClick={() => {
+                      playTabSwitch();
+                      setFilter(cat);
+                      setShowAllCerts(false);
+                    }}
+                    className={`relative border px-3 py-1.5 font-mono text-[11px] tracking-[0.16em] transition-colors ${
+                      active
+                        ? 'border-[#D71921] text-[#F5F5F5]'
+                        : 'border-[#222222] bg-[#111111] text-[#888888] hover:border-[#F5F5F5] hover:text-[#F5F5F5]'
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="cert-filter-pill"
+                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                        className="absolute inset-0 bg-[#D71921]"
+                      />
+                    )}
+                    <span className="relative z-10">{cat}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </motion.div>
+          <HairlineRule />
+        </div>
 
         {/* Credential Ticket Grid */}
         <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-2">

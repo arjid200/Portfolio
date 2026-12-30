@@ -1,3 +1,4 @@
+import { motion, useScroll, useSpring, useTransform, useVelocity } from 'framer-motion';
 import { MARQUEE_STACK } from '../data/content';
 import { playTick } from '../utils/sfx';
 
@@ -28,21 +29,28 @@ function MarqueeTrack({ prefix }) {
 }
 
 export default function Marquee() {
+  const { scrollY } = useScroll();
+  const scrollVelocity = useVelocity(scrollY);
+  const smoothVelocity = useSpring(scrollVelocity, { damping: 45, stiffness: 320 });
+  const skewX = useTransform(smoothVelocity, [-1800, 1800], [-6, 6]);
+
   return (
     <section
       aria-label="Technical stack ticker"
       className="marquee-wrapper group/marquee relative overflow-hidden border-y border-[#222222] bg-[#111111] py-3.5 transition-colors duration-300 hover:border-[#D71921]/60"
     >
-      {/* Subtle hover glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(215,25,33,0.08),transparent_70%)] opacity-0 transition-opacity duration-300 group-hover/marquee:opacity-100"
       />
 
-      <div className="animate-marquee relative z-10 flex items-center whitespace-nowrap">
+      <motion.div
+        style={{ skewX }}
+        className="animate-marquee relative z-10 flex items-center whitespace-nowrap"
+      >
         <MarqueeTrack prefix="a" />
         <MarqueeTrack prefix="b" />
-      </div>
+      </motion.div>
     </section>
   );
 }

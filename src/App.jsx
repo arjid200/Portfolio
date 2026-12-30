@@ -5,6 +5,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Marquee from './components/Marquee';
 import CustomCursor from './components/CustomCursor';
+import Preloader from './components/Preloader';
 
 const Projects = lazy(() => import('./components/Projects'));
 const Certifications = lazy(() => import('./components/Certifications'));
@@ -96,6 +97,7 @@ export default function App() {
           SKIP TO WORK
         </a>
 
+        <Preloader />
         <CustomCursor />
 
         {/* Fixed Nothing Red Scroll Progress Bar */}

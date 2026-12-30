@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, ExternalLink, Github, X } from 'lucide-react';
 import { PROJECTS } from '../data/content';
 import { playCardHover, playClick, playModalClose, playModalOpen, playTick } from '../utils/sfx';
+import { HairlineRule, MaskedHeading } from './RevealText';
 
 function SpotlightCard({ project, index, onSelect }) {
   const [coords, setCoords] = useState({ x: 0, y: 0 });
@@ -35,6 +36,7 @@ function SpotlightCard({ project, index, onSelect }) {
       }}
       role="button"
       tabIndex={0}
+      data-cursor="INSPECT"
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
@@ -162,25 +164,22 @@ export default function Projects() {
     <section id="work" className="scroll-mt-16 border-b border-[#222222] py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         {/* Spec-Sheet Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5 }}
-          className="mb-12 flex flex-col justify-between gap-4 border-b border-[#222222] pb-6 sm:flex-row sm:items-end"
-        >
-          <div>
-            <span className="font-mono text-xs tracking-[0.2em] text-[#D71921]">
-              01 // SELECTED WORK
-            </span>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F5F5F5] sm:text-5xl">
-              Engineered Systems
-            </h2>
+        <div className="mb-12">
+          <div className="flex flex-col justify-between gap-4 pb-6 sm:flex-row sm:items-end">
+            <div>
+              <span className="font-mono text-xs tracking-[0.2em] text-[#D71921]">
+                01 // SELECTED WORK
+              </span>
+              <MaskedHeading className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F5F5F5] sm:text-5xl">
+                Engineered Systems
+              </MaskedHeading>
+            </div>
+            <p className="max-w-md font-sans text-sm text-[#888888]">
+              Production builds, hackathon telemetry, and cross-platform tools. Select any module to inspect architecture and repository.
+            </p>
           </div>
-          <p className="max-w-md font-sans text-sm text-[#888888]">
-            Production builds, hackathon telemetry, and cross-platform tools. Select any module to inspect architecture and repository.
-          </p>
-        </motion.div>
+          <HairlineRule />
+        </div>
 
         {/* Asymmetric Bento Grid */}
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">

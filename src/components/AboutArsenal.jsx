@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Briefcase, Clapperboard, Cpu, Download, ExternalLink, FileCheck2, MapPin, X } from 'lucide-react';
 import { ARSENAL, CREATIVE_EDITS, EXPERIENCE, PROFILE } from '../data/content';
 import { playCardHover, playClick, playDownload, playModalClose, playModalOpen, playTick } from '../utils/sfx';
+import { HairlineRule, MaskedHeading } from './RevealText';
 
 export default function AboutArsenal() {
   const [activeInternshipCert, setActiveInternshipCert] = useState(null);
@@ -23,26 +24,23 @@ export default function AboutArsenal() {
     <section id="arsenal" className="scroll-mt-16 border-b border-[#222222] py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5 }}
-          className="mb-12 flex flex-col justify-between gap-4 border-b border-[#222222] pb-6 sm:flex-row sm:items-end"
-        >
-          <div>
-            <span className="font-mono text-xs tracking-[0.2em] text-[#D71921]">
-              03 // ARSENAL &amp; EDITS
-            </span>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F5F5F5] sm:text-5xl">
-              Profile, Film &amp; Stack
-            </h2>
+        <div className="mb-12">
+          <div className="flex flex-col justify-between gap-4 pb-6 sm:flex-row sm:items-end">
+            <div>
+              <span className="font-mono text-xs tracking-[0.2em] text-[#D71921]">
+                03 // ARSENAL &amp; EDITS
+              </span>
+              <MaskedHeading className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F5F5F5] sm:text-5xl">
+                Profile, Film &amp; Stack
+              </MaskedHeading>
+            </div>
+            <div className="flex items-center gap-2 font-mono text-xs tracking-[0.16em] text-[#888888]">
+              <MapPin className="h-3.5 w-3.5 text-[#D71921]" />
+              <span>KOCHI, KERALA // INDIA</span>
+            </div>
           </div>
-          <div className="flex items-center gap-2 font-mono text-xs tracking-[0.16em] text-[#888888]">
-            <MapPin className="h-3.5 w-3.5 text-[#D71921]" />
-            <span>KOCHI, KERALA // INDIA</span>
-          </div>
-        </motion.div>
+          <HairlineRule />
+        </div>
 
         <div className="space-y-6">
           {/* Row 1: Bio + Internship Side-by-Side */}

@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Menu, Terminal, Volume2, VolumeX, X } from 'lucide-react';
 import { PROFILE } from '../data/content';
 import { isSfxEnabled, playClick, playDrawerToggle, playTick, subscribeSfx, toggleSfx } from '../utils/sfx';
+import RollText from './RollText';
 
 const NAV_LINKS = [
   { label: '01 WORK', href: '#work', id: 'work' },
@@ -165,7 +166,7 @@ export default function Navbar({ onOpenCommand }) {
             onClick={(e) => handleScrollTo(e, '#signal')}
             className="group inline-flex items-center gap-1.5 border border-[#222222] bg-[#111111] px-3 py-1.5 font-mono text-[11px] tracking-[0.14em] text-[#F5F5F5] transition-colors hover:border-[#D71921] hover:text-[#D71921]"
           >
-            <span>SIGNAL</span>
+            <RollText>SIGNAL</RollText>
             <ArrowUpRight className="h-3.5 w-3.5 text-[#D71921] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </motion.a>
 

@@ -4,6 +4,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDownRight, Download, Github, Terminal } from 'lucide-react';
 import { PROFILE } from '../data/content';
 import MagneticButton from './MagneticButton';
+import RollText from './RollText';
 import { playDownload, playTick } from '../utils/sfx';
 
 const DECODE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/_';
@@ -334,7 +335,7 @@ export default function Hero() {
                 onClick={scrollToWork}
                 className="group col-span-2 w-full justify-between gap-2.5 border border-[#D71921] bg-[#D71921] px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#F5F5F5] hover:bg-transparent hover:text-[#F5F5F5]"
               >
-                <span>View Work</span>
+                <RollText accentColor="text-[#F5F5F5]">View Work</RollText>
                 <ArrowDownRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
               </MagneticButton>
 
@@ -343,10 +344,11 @@ export default function Hero() {
                 href={PROFILE.socials.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full justify-center gap-2 border border-[#222222] bg-[#111111] px-4 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#F5F5F5] hover:border-[#F5F5F5]"
+                data-cursor="OPEN ↗"
+                className="group w-full justify-center gap-2 border border-[#222222] bg-[#111111] px-4 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#F5F5F5] hover:border-[#F5F5F5]"
               >
                 <Github className="h-4 w-4" />
-                <span>GitHub</span>
+                <RollText accentColor="text-[#F5F5F5]">GitHub</RollText>
               </MagneticButton>
 
               <MagneticButton
@@ -355,10 +357,11 @@ export default function Hero() {
                 download="Arjid_Biju_Resume.pdf"
                 muteDefaultClick
                 onClick={() => playDownload()}
-                className="w-full justify-center gap-2 border border-[#222222] bg-[#111111] px-4 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#F5F5F5] hover:border-[#D71921] hover:text-[#D71921]"
+                data-cursor="PDF ↓"
+                className="group w-full justify-center gap-2 border border-[#222222] bg-[#111111] px-4 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#F5F5F5] hover:border-[#D71921] hover:text-[#D71921]"
               >
                 <Download className="h-4 w-4 text-[#D71921]" />
-                <span>Resume</span>
+                <RollText>Resume</RollText>
               </MagneticButton>
             </div>
           </div>
