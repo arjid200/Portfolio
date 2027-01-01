@@ -370,6 +370,20 @@ export const CLOUD_BADGES = [
     date: 'NOV 2026',
     verifyUrl: 'https://www.skills.google/public_profiles/8f15ed50-fc60-4ea6-aa2a-32cf70bec226/badges/29682390',
   },
+  {
+    id: 'gc-intro-image-gen',
+    title: 'Introduction to Image Generation',
+    tier: 'COMPLETION BADGE',
+    date: 'JAN 2027',
+    verifyUrl: 'https://www.skills.google/public_profiles/8f15ed50-fc60-4ea6-aa2a-32cf70bec226/badges/30746915',
+  },
+  {
+    id: 'gc-attention-mechanism',
+    title: 'Attention Mechanism',
+    tier: 'COMPLETION BADGE',
+    date: 'JAN 2027',
+    verifyUrl: 'https://www.skills.google/public_profiles/8f15ed50-fc60-4ea6-aa2a-32cf70bec226/badges/30746936',
+  },
 ];
 
 /**
